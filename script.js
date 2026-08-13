@@ -1,355 +1,383 @@
 /* ============================================================
-   DevWright Labs — Interactions
-   Stack: Three.js (fixed background scene)
-          GSAP + ScrollTrigger (scroll scrub, parallax)
+   DevWright Labs — 3D Immersive Interactions
+   Stack: Three.js (interactive WebGL scene, mouse + scroll reactive)
+          GSAP + ScrollTrigger (scroll scrub)
+          Vanilla for nav, reveal, tilt, carousel, counters, form
    ============================================================ */
-
 (() => {
   "use strict";
 
-  /* -----------------------------------------------------------
-     Footer year
-     ----------------------------------------------------------- */
-  const yearEl = document.getElementById("year");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const doc = document;
+
+  /* ---------- footer year ---------- */
+  const yearEl = doc.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* -----------------------------------------------------------
-     Quick-jump dropdown — bypasses scroll pacing for instant nav
-     ----------------------------------------------------------- */
-  const jumpMenu = document.getElementById("jumpMenu");
-  if (jumpMenu) {
-    const allowed = new Set(
-      Array.from(jumpMenu.options).map((o) => o.value).filter(Boolean),
+  /* ============================================================
+     NAV: scrolled state + mobile menu + smooth close
+     ============================================================ */
+  const nav = doc.getElementById("nav");
+  const menuBtn = doc.getElementById("menuBtn");
+  const mobileMenu = doc.getElementById("mobileMenu");
+
+  const onScrollNav = () => {
+    if (!nav) return;
+    nav.classList.toggle("scrolled", window.scrollY > 24);
+  };
+  onScrollNav();
+  window.addEventListener("scroll", onScrollNav, { passive: true });
+
+  if (menuBtn && mobileMenu) {
+    const closeMenu = () => {
+      mobileMenu.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    };
+    menuBtn.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+  }
+
+  /* ============================================================
+     REVEAL on scroll
+     ============================================================ */
+  const revealEls = Array.from(doc.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window && !prefersReduced) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
     );
-    jumpMenu.addEventListener("change", (event) => {
-      const target = event.target.value;
-      if (!target || !allowed.has(target)) return;
-      if (target.startsWith("#")) {
-        const el = document.querySelector(target);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        window.location.href = target;
-      }
-      // reset to placeholder so the same option can be re-selected
-      jumpMenu.selectedIndex = 0;
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("in"));
+  }
+
+  /* ============================================================
+     3D TILT on .tilt cards (+ spotlight for .svc-card)
+     ============================================================ */
+  const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+  if (isFinePointer && !prefersReduced) {
+    doc.querySelectorAll(".tilt").forEach((card) => {
+      const MAX = 9; // deg
+      card.addEventListener("pointermove", (ev) => {
+        const r = card.getBoundingClientRect();
+        const px = (ev.clientX - r.left) / r.width;
+        const py = (ev.clientY - r.top) / r.height;
+        const rx = (0.5 - py) * MAX * 2;
+        const ry = (px - 0.5) * MAX * 2;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        card.style.setProperty("--mx", `${px * 100}%`);
+        card.style.setProperty("--my", `${py * 100}%`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
     });
   }
 
-  /* -----------------------------------------------------------
-     Three.js — fixed glowing cross-chain network background
-     ----------------------------------------------------------- */
-  const canvas = document.getElementById("bgCanvas");
-  const hasThree = typeof window.THREE !== "undefined";
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ============================================================
+     ANIMATED COUNTERS
+     ============================================================ */
+  const counters = Array.from(doc.querySelectorAll(".num[data-count]"));
+  const runCounter = (el) => {
+    const target = parseFloat(el.getAttribute("data-count")) || 0;
+    const suffix = el.getAttribute("data-suffix") || "";
+    const decimals = String(target).includes(".") ? 1 : 0;
+    if (prefersReduced) {
+      el.textContent = target.toFixed(decimals) + suffix;
+      return;
+    }
+    const dur = 1500;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toFixed(decimals) + suffix;
+    };
+    requestAnimationFrame(tick);
+  };
+  if ("IntersectionObserver" in window) {
+    const cio = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            runCounter(e.target);
+            cio.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.6 }
+    );
+    counters.forEach((c) => cio.observe(c));
+  } else {
+    counters.forEach(runCounter);
+  }
 
-  let scene, camera, renderer, networkGroup;
-  let nodes = []; // { mesh, basePos, pulseOffset }
-  let lines = []; // THREE.Line objects
-  let scrollProgress = 0; // 0..1, drives forward/reverse animation
-  let targetProgress = 0;
+  /* ============================================================
+     TESTIMONIALS carousel (auto + dots)
+     ============================================================ */
+  const carousel = doc.querySelector("[data-carousel]");
+  if (carousel) {
+    const cards = Array.from(carousel.querySelectorAll(".quote-card"));
+    const dotsWrap = carousel.querySelector("[data-dots]");
+    let idx = 0;
+    let timer = null;
 
-  function initThreeScene() {
-    if (!hasThree || !canvas) return false;
-
-    const THREE = window.THREE;
-
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-      powerPreference: "high-performance",
+    cards.forEach((_, i) => {
+      const b = doc.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", `Testimonial ${i + 1}`);
+      if (i === 0) b.classList.add("active");
+      b.addEventListener("click", () => {
+        show(i);
+        restart();
+      });
+      dotsWrap && dotsWrap.appendChild(b);
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
+
+    const show = (n) => {
+      idx = (n + cards.length) % cards.length;
+      cards.forEach((c, i) => c.classList.toggle("active", i === idx));
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    };
+    const next = () => show(idx + 1);
+    const restart = () => {
+      if (prefersReduced) return;
+      clearInterval(timer);
+      timer = setInterval(next, 5200);
+    };
+    restart();
+    carousel.addEventListener("mouseenter", () => clearInterval(timer));
+    carousel.addEventListener("mouseleave", restart);
+  }
+
+  /* ============================================================
+     CONTACT form (front-end only demo handler)
+     ============================================================ */
+  const form = doc.getElementById("contactForm");
+  if (form) {
+    const status = form.querySelector("[data-form-status]");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = form.querySelector("#cName");
+      const email = form.querySelector("#cEmail");
+      const msg = form.querySelector("#cMessage");
+      if (!name.value.trim() || !email.value.trim() || !msg.value.trim()) {
+        if (status) { status.style.color = "#ff8080"; status.textContent = "Please fill in name, email, and message."; }
+        return;
+      }
+      if (status) { status.style.color = ""; status.textContent = "Thanks — we'll be in touch within one business day."; }
+      form.reset();
+    });
+  }
+
+  /* ============================================================
+     THREE.JS — interactive cross-chain 3D scene
+     ============================================================ */
+  const canvas = doc.getElementById("scene");
+  const hasThree = typeof window.THREE !== "undefined";
+  if (!canvas || !hasThree) return;
+
+  const THREE = window.THREE;
+  let renderer, scene, camera, world, nodesGroup, particles;
+  const nodeMeshes = [];
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  let scrollN = 0; // 0..1 normalized scroll
+  let raf = null;
+
+  const COLORS = { node: 0x22d3ee, node2: 0x13c08a, line: 0x1bd39a };
+
+  function init() {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
-    camera.position.set(0, 0, 8);
+    scene.fog = new THREE.FogExp2(0x04060d, 0.06);
 
-    networkGroup = new THREE.Group();
-    scene.add(networkGroup);
+    camera = new THREE.PerspectiveCamera(58, 1, 0.1, 200);
+    camera.position.set(0, 0, 13);
 
-    // ---- Build nodes on a sphere shell (cross-chain network metaphor)
-    const NODE_COUNT = 36;
-    const radius = 3.4;
-    const nodeGeo = new THREE.SphereGeometry(0.07, 16, 16);
-    const nodeMat = new THREE.MeshBasicMaterial({ color: 0x0fa866 });
+    world = new THREE.Group();
+    scene.add(world);
 
-    for (let i = 0; i < NODE_COUNT; i += 1) {
-      // Fibonacci sphere distribution for even coverage
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / NODE_COUNT);
+    buildNetwork();
+    buildParticles();
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+    animate();
+  }
+
+  function buildNetwork() {
+    nodesGroup = new THREE.Group();
+    world.add(nodesGroup);
+
+    const COUNT = 58;
+    const radius = 5.4;
+    const geo = new THREE.SphereGeometry(0.09, 16, 16);
+
+    for (let i = 0; i < COUNT; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / COUNT);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
       const x = radius * Math.cos(theta) * Math.sin(phi);
       const y = radius * Math.sin(theta) * Math.sin(phi);
       const z = radius * Math.cos(phi);
-
-      const mesh = new THREE.Mesh(nodeGeo, nodeMat.clone());
-      mesh.position.set(x, y, z);
-      networkGroup.add(mesh);
-      nodes.push({
-        mesh,
-        basePos: new THREE.Vector3(x, y, z),
-        pulseOffset: Math.random() * Math.PI * 2,
+      const mat = new THREE.MeshBasicMaterial({
+        color: i % 3 === 0 ? COLORS.node2 : COLORS.node,
+        transparent: true,
+        opacity: 0.95,
       });
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z);
+      m.userData = { base: new THREE.Vector3(x, y, z), off: Math.random() * Math.PI * 2 };
+      nodesGroup.add(m);
+      nodeMeshes.push(m);
     }
 
-    // ---- Build connecting links between near-neighbors
-    const lineMat = new THREE.LineBasicMaterial({
-      color: 0x14c87a,
-      transparent: true,
-      opacity: 0.35,
-    });
-    const maxDist = 2.6;
-
-    for (let i = 0; i < nodes.length; i += 1) {
-      for (let j = i + 1; j < nodes.length; j += 1) {
-        const d = nodes[i].basePos.distanceTo(nodes[j].basePos);
-        if (d < maxDist) {
-          const geom = new THREE.BufferGeometry().setFromPoints([
-            nodes[i].basePos.clone(),
-            nodes[j].basePos.clone(),
-          ]);
-          const line = new THREE.Line(geom, lineMat.clone());
-          line.userData = { a: i, b: j };
-          networkGroup.add(line);
-          lines.push(line);
+    // connect near neighbors with additive glowing lines
+    const positions = [];
+    const maxDist = 3.1;
+    for (let i = 0; i < nodeMeshes.length; i++) {
+      for (let j = i + 1; j < nodeMeshes.length; j++) {
+        const a = nodeMeshes[i].userData.base;
+        const b = nodeMeshes[j].userData.base;
+        if (a.distanceTo(b) < maxDist) {
+          positions.push(a.x, a.y, a.z, b.x, b.y, b.z);
         }
       }
     }
-
-    // ---- Soft inner glow (additive sprite via large faint sphere)
-    const glowGeo = new THREE.SphereGeometry(1.6, 32, 32);
-    const glowMat = new THREE.MeshBasicMaterial({
-      color: 0x5be3a6,
+    const lineGeo = new THREE.BufferGeometry();
+    lineGeo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    const lineMat = new THREE.LineBasicMaterial({
+      color: COLORS.line,
       transparent: true,
-      opacity: 0.12,
+      opacity: 0.28,
+      blending: THREE.AdditiveBlending,
     });
-    const glow = new THREE.Mesh(glowGeo, glowMat);
-    networkGroup.add(glow);
+    nodesGroup.add(new THREE.LineSegments(lineGeo, lineMat));
 
-    resize();
-    return true;
+    // soft inner core glow
+    const glow = new THREE.Mesh(
+      new THREE.SphereGeometry(2.4, 32, 32),
+      new THREE.MeshBasicMaterial({ color: 0x0fa866, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending })
+    );
+    nodesGroup.add(glow);
+  }
+
+  function buildParticles() {
+    const N = 900;
+    const pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const r = 14 + Math.random() * 26;
+      const t = Math.random() * Math.PI * 2;
+      const p = Math.acos(2 * Math.random() - 1);
+      pos[i * 3] = r * Math.sin(p) * Math.cos(t);
+      pos[i * 3 + 1] = r * Math.sin(p) * Math.sin(t);
+      pos[i * 3 + 2] = r * Math.cos(p);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const m = new THREE.PointsMaterial({
+      color: 0x2effc0,
+      size: 0.05,
+      transparent: true,
+      opacity: 0.5,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    particles = new THREE.Points(g, m);
+    world.add(particles);
   }
 
   function resize() {
-    if (!renderer || !canvas) return;
-    const w = canvas.clientWidth || window.innerWidth;
-    const h = canvas.clientHeight || window.innerHeight;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
 
-  /* -----------------------------------------------------------
-     Scroll-driven animation loop
-     ----------------------------------------------------------- */
-  let rafId = null;
-  function animate(t) {
-    rafId = requestAnimationFrame(animate);
-    if (!renderer || !scene || !camera) return;
+  // pointer parallax
+  if (!prefersReduced) {
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+        pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      },
+      { passive: true }
+    );
+  }
 
-    // Smooth-damp toward the latest target scroll progress. A small factor
-    // (0.08) yields a soft, low-pass-filtered response so the 3D scene never
-    // jitters when the scroll wheel fires bursts of events.
-    scrollProgress += (targetProgress - scrollProgress) * 0.08;
+  // scroll progress
+  const updateScroll = () => {
+    const max = doc.documentElement.scrollHeight - window.innerHeight;
+    scrollN = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+  };
+  updateScroll();
+  window.addEventListener("scroll", updateScroll, { passive: true });
 
-    const time = t * 0.0005;
+  const clock = new THREE.Clock();
+  function animate() {
+    raf = requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
 
-    // Forward when scrolling down (progress increases) — implicit because
-    // rotations are a function of scrollProgress. When the user scrolls up,
-    // scrollProgress decreases and the scene reverses naturally.
-    if (networkGroup) {
-      networkGroup.rotation.y = scrollProgress * Math.PI * 2 + time * 0.05;
-      networkGroup.rotation.x = scrollProgress * Math.PI * 0.6 - 0.15;
+    // ease pointer
+    pointer.x += (pointer.tx - pointer.x) * 0.05;
+    pointer.y += (pointer.ty - pointer.y) * 0.05;
 
-      // Subtle node pulse (independent of scroll for ambient life)
-      for (let i = 0; i < nodes.length; i += 1) {
-        const n = nodes[i];
-        const pulse = 1 + Math.sin(time * 2 + n.pulseOffset) * 0.15;
-        n.mesh.scale.setScalar(pulse);
+    if (nodesGroup) {
+      nodesGroup.rotation.y = t * 0.06 + scrollN * Math.PI * 1.2 + pointer.x * 0.4;
+      nodesGroup.rotation.x = Math.sin(t * 0.15) * 0.12 + pointer.y * 0.25 + scrollN * 0.5;
+      // node pulse
+      for (let i = 0; i < nodeMeshes.length; i++) {
+        const m = nodeMeshes[i];
+        const s = 1 + Math.sin(t * 1.6 + m.userData.off) * 0.28;
+        m.scale.setScalar(s);
       }
     }
+    if (particles) {
+      particles.rotation.y = -t * 0.02;
+      particles.rotation.x = t * 0.01;
+    }
 
-    // Camera dolly tied to scroll for parallax depth
-    camera.position.z = 8 - scrollProgress * 1.6;
+    // scroll-driven dolly: fly toward the network as you scroll
+    const targetZ = 13 - scrollN * 6.5;
+    camera.position.z += (targetZ - camera.position.z) * 0.06;
+    camera.position.x += (pointer.x * 1.1 - camera.position.x) * 0.04;
+    camera.position.y += (-pointer.y * 0.9 - camera.position.y) * 0.04;
+    camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);
   }
 
-  /* -----------------------------------------------------------
-     GSAP / ScrollTrigger bindings
-       · Scrub the 3D scene to the page scroll (40% slower pacing)
-       · Parallax on header + section headings
-     ----------------------------------------------------------- */
-  function initScrollTriggers() {
-    const hasGsap = typeof window.gsap !== "undefined";
-    const hasST = hasGsap && typeof window.ScrollTrigger !== "undefined";
-    if (!hasGsap) return;
-
-    const gsap = window.gsap;
-    if (hasST) gsap.registerPlugin(window.ScrollTrigger);
-
-    // 40% slower scrub: a standard ~1.0s scrub becomes 1.0 * 1.4 = 1.4s,
-    // making the scroll-driven animations feel deliberate, not rushed.
-    const SCRUB = 1.4;
-
-    if (hasST) {
-      // Drive the 3D scene from the full page scroll
-      window.ScrollTrigger.create({
-        trigger: document.body,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: SCRUB,
-        onUpdate: (self) => {
-          targetProgress = self.progress;
-        },
-      });
-
-      // Parallax for sticky header (subtle vertical drift)
-      gsap.utils.toArray("[data-parallax-header]").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 0 },
-          {
-            y: -6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: document.body,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: SCRUB,
-            },
-          },
-        );
-      });
-
-      // Parallax on each section heading / hero copy
-      gsap.utils.toArray("[data-parallax]").forEach((el) => {
-        const intensity = parseFloat(el.dataset.parallax) || 0.15;
-        gsap.fromTo(
-          el,
-          { y: 60 * intensity * 2, opacity: 0.0 },
-          {
-            y: -60 * intensity * 2,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: SCRUB,
-            },
-          },
-        );
-      });
+  // pause rendering when tab hidden (save battery)
+  doc.addEventListener("visibilitychange", () => {
+    if (doc.hidden) {
+      cancelAnimationFrame(raf);
+    } else if (renderer) {
+      animate();
     }
-  }
+  });
 
-  /* -----------------------------------------------------------
-     Testimonials carousel
-     ----------------------------------------------------------- */
-  function initCarousel() {
-    const carousel = document.querySelector("[data-carousel]");
-    if (!carousel) return;
-    const track = carousel.querySelector("[data-carousel-track]");
-    const slides = Array.from(track.children);
-    const prev = carousel.querySelector("[data-carousel-prev]");
-    const next = carousel.querySelector("[data-carousel-next]");
-    const dotsHost = carousel.querySelector("[data-carousel-dots]");
-
-    let index = 0;
-
-    // Build dots
-    slides.forEach((_, i) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.setAttribute("aria-label", `Show testimonial ${i + 1}`);
-      dot.addEventListener("click", () => go(i));
-      dotsHost.appendChild(dot);
-    });
-
-    function render() {
-      slides.forEach((s, i) => {
-        s.style.transform = `translateX(${-index * 100}%)`;
-        s.setAttribute("aria-hidden", i === index ? "false" : "true");
-      });
-      Array.from(dotsHost.children).forEach((d, i) => {
-        if (i === index) d.setAttribute("aria-current", "true");
-        else d.removeAttribute("aria-current");
-      });
-    }
-
-    function go(i) {
-      index = (i + slides.length) % slides.length;
-      render();
-    }
-
-    prev?.addEventListener("click", () => go(index - 1));
-    next?.addEventListener("click", () => go(index + 1));
-
-    // Auto-advance, paused on hover
-    let timer = window.setInterval(() => go(index + 1), 7000);
-    carousel.addEventListener("mouseenter", () => window.clearInterval(timer));
-    carousel.addEventListener("mouseleave", () => {
-      timer = window.setInterval(() => go(index + 1), 7000);
-    });
-
-    render();
-  }
-
-  /* -----------------------------------------------------------
-     Contact form (client-side validation + status feedback)
-     Replace the submit handler with your backend / Formspree etc.
-     ----------------------------------------------------------- */
-  function initContactForm() {
-    const form = document.getElementById("contactForm");
-    if (!form) return;
-    const status = form.querySelector("[data-form-status]");
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      status.classList.remove("error");
-      status.textContent = "";
-
-      const data = new FormData(form);
-      const name = String(data.get("name") || "").trim();
-      const email = String(data.get("email") || "").trim();
-      const message = String(data.get("message") || "").trim();
-      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-      if (!name || !validEmail || !message) {
-        status.classList.add("error");
-        status.textContent = "Please complete name, a valid email, and a message.";
-        return;
-      }
-
-      // TODO: wire to backend — e.g. fetch('/api/contact', { method: 'POST', body: data })
-      status.textContent = "Thanks — your message is queued. We'll respond within one business day.";
-      form.reset();
-    });
-  }
-
-  /* -----------------------------------------------------------
-     Boot
-     ----------------------------------------------------------- */
-  function boot() {
-    const ok = initThreeScene();
-    if (ok && !prefersReduced) {
-      rafId = requestAnimationFrame(animate);
-      window.addEventListener("resize", resize);
-    } else if (ok) {
-      // Render a single frame for non-animated background
-      renderer.render(scene, camera);
-    }
-
-    initScrollTriggers();
-    initCarousel();
-    initContactForm();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
+  try {
+    init();
+  } catch (err) {
+    // graceful fallback: hide canvas, keep gradient background
+    canvas.style.display = "none";
+    // eslint-disable-next-line no-console
+    console.warn("WebGL scene disabled:", err);
   }
 })();

@@ -5,9 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="DevWright Labs — premium engineering studio for Pi Network apps, Web3 cross-chain interoperability, and FinTech solutions for private and government sectors."
+      content="DevWright Labs — an AI-accelerated engineering studio building Pi Network apps, Web3 cross-chain infrastructure, and regulated FinTech & GovTech platforms. Explore our immersive 3D showcase."
     />
-    <title>DevWright Labs | Pi Network · Web3 · FinTech</title>
+    <meta name="theme-color" content="#04060d" />
+    <meta property="og:title" content="DevWright Labs — Pi Network · Web3 · FinTech" />
+    <meta property="og:description" content="AI-accelerated engineering studio for Pi Network, Web3 cross-chain, and FinTech/GovTech platforms." />
+    <meta property="og:type" content="website" />
+    <title>DevWright Labs | Pi Network · Web3 · FinTech · AI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,312 +21,342 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!-- ============================================================
-         FIXED 3D BACKGROUND LAYER
-         Three.js renders a glowing cross-chain network here.
-         The handshake silhouette overlay sits above it as a soft shadow.
-         ============================================================ -->
-    <div class="bg-layer" aria-hidden="true">
-      <canvas id="bgCanvas"></canvas>
-      <div class="bg-handshake"></div>
-      <div class="bg-veil"></div>
-    </div>
+    <!-- ===================== WEBGL 3D BACKGROUND ===================== -->
+    <div class="webgl-wrap" aria-hidden="true"><canvas id="scene"></canvas></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
 
-    <!-- ============================================================
-         STICKY HEADER + DROPDOWN
-         Dropdown jumps instantly to anchors, bypassing scroll pacing.
-         ============================================================ -->
-    <header class="site-header" data-parallax-header>
-      <a class="brand" href="#home">
-        <span class="brand-mark"></span>
-        <span class="brand-text">DevWright<span>Labs</span></span>
-      </a>
-
-      <nav class="primary-nav" aria-label="Primary">
+    <!-- ===================== NAV ===================== -->
+    <header class="nav" id="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#home" aria-label="DevWright Labs home">
+          <span class="logo-mark">DL</span>
+          <span class="brand-text">DevWright<span>Labs</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="#contact">Book a call</a>
+          <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
         <a href="#about">About</a>
-        <a href="#portfolio">Work</a>
-        <a href="#testimonials">Testimonials</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
         <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="quick-jump">
-        <label for="jumpMenu" class="sr-only">Quick navigate</label>
-        <select id="jumpMenu" aria-label="Quick navigate to section">
-          <option value="">Jump to…</option>
-          <option value="#home">Home</option>
-          <option value="#about">About Us</option>
-          <option value="#portfolio">Portfolio</option>
-          <option value="#testimonials">Testimonials</option>
-          <option value="#contact">Contact</option>
-        </select>
+        <a class="btn btn-primary" href="#contact">Start a project</a>
       </div>
     </header>
 
     <main>
       <!-- ===================== HERO ===================== -->
-      <section id="home" class="section hero">
-        <div class="hero-inner">
-          <div class="hero-copy" data-parallax="0.25">
-            <p class="eyebrow">Pi Network · Web3 · FinTech</p>
-            <h1 class="hero-title">
-              Engineering the<br />
-              <span class="accent">cross-chain</span> future of finance.
-            </h1>
-            <p class="hero-lede">
-              DevWright Labs builds premium Pi Network applications, interoperable Web3 infrastructure, and
-              regulated FinTech platforms for private enterprises and government agencies.
-            </p>
-            <div class="hero-cta">
-              <a class="btn btn-primary" href="#portfolio">See Our Work</a>
-              <a class="btn btn-ghost" href="#contact">Start a Project</a>
-            </div>
+      <section id="home" class="hero">
+        <div class="wrap">
+          <span class="pill"><span class="dot"></span> AI-accelerated engineering studio</span>
+          <h1>
+            Engineering the <span class="grad-txt">cross-chain</span><br />
+            future of finance.
+          </h1>
+          <p class="sub">
+            DevWright Labs designs and ships premium Pi Network applications, interoperable Web3
+            infrastructure, and regulated FinTech platforms for private enterprises and government agencies.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#contact">Start a project <span class="arrow">→</span></a>
+            <a class="btn btn-ghost btn-lg" href="#work">See our work</a>
+          </div>
+          <div class="hero-stats">
+            <div><span class="num" data-count="40" data-suffix="+">0</span><span class="lbl">Cross-chain deployments</span></div>
+            <div><span class="num" data-count="12" data-suffix="">0</span><span class="lbl">Gov &amp; enterprise clients</span></div>
+            <div><span class="num" data-count="99.9" data-suffix="%">0</span><span class="lbl">Platform reliability</span></div>
+            <div><span class="num" data-count="8" data-suffix="">0</span><span class="lbl">Pi Network releases</span></div>
           </div>
         </div>
-        <div class="scroll-hint" aria-hidden="true">
-          <span></span>Scroll
+        <div class="scroll-cue"><span class="mouse"></span>Scroll to explore</div>
+      </section>
+
+      <!-- ===================== MARQUEE ===================== -->
+      <section class="marquee" aria-label="Technologies">
+        <div class="marquee-track">
+          <span>Pi Network</span><span>Ethereum / EVM</span><span>Solana</span><span>Cosmos IBC</span>
+          <span>Polygon</span><span>Chainlink</span><span>Rust</span><span>Solidity</span>
+          <span>Zero-Knowledge</span><span>Node.js</span><span>React</span><span>WebGL</span>
+          <span>Pi Network</span><span>Ethereum / EVM</span><span>Solana</span><span>Cosmos IBC</span>
+          <span>Polygon</span><span>Chainlink</span><span>Rust</span><span>Solidity</span>
+          <span>Zero-Knowledge</span><span>Node.js</span><span>React</span><span>WebGL</span>
         </div>
       </section>
 
       <!-- ===================== ABOUT ===================== -->
-      <section id="about" class="section about">
-        <header class="section-head" data-parallax="0.15">
-          <p class="kicker">About DevWright Labs</p>
-          <h2>A multidisciplinary studio for the interoperable economy.</h2>
-        </header>
-
-        <div class="about-grid">
-          <article class="pillar">
-            <div class="pillar-icon" data-icon="pi"></div>
-            <h3>Pi Network Apps</h3>
-            <p>
-              Production-grade applications for the Pi ecosystem — KYC-aware utilities, marketplaces, and
-              Pioneer-first experiences built against the Pi SDK and Mainnet.
+      <section id="about" class="section">
+        <div class="wrap about-grid">
+          <div class="about-copy reveal">
+            <p class="kicker">About DevWright Labs</p>
+            <h2>A multidisciplinary studio for the interoperable economy.</h2>
+            <p class="lede">
+              We're a compact, senior team that pairs deep blockchain engineering with AI-accelerated
+              delivery — so ambitious platforms ship faster without compromising security or polish.
             </p>
-          </article>
-          <article class="pillar">
-            <div class="pillar-icon" data-icon="web3"></div>
-            <h3>Web3 Cross-Chain</h3>
             <p>
-              Interoperability layers, bridges, and routing intelligence that unify EVM, Cosmos, Solana, and
-              emerging L1s into one composable surface for users and institutions.
+              From Pioneer-first Pi Network utilities to cross-chain routing layers and government-grade
+              identity systems, we build products that have to work at the intersection of finance,
+              regulation, and real users.
             </p>
-          </article>
-          <article class="pillar">
-            <div class="pillar-icon" data-icon="fintech"></div>
-            <h3>FinTech &amp; GovTech</h3>
-            <p>
-              Compliant payment rails, tokenization platforms, and digital-identity infrastructure delivered
-              to private-sector challengers and government modernization programs.
-            </p>
-          </article>
-        </div>
-
-        <div class="stats">
-          <div><strong>40+</strong><span>Cross-chain deployments</span></div>
-          <div><strong>12</strong><span>Gov &amp; enterprise clients</span></div>
-          <div><strong>99.9%</strong><span>Platform reliability</span></div>
-          <div><strong>8</strong><span>Pi Network releases</span></div>
+            <ul class="about-points">
+              <li>Product taste + serious protocol-level depth</li>
+              <li>Security and compliance baked in from day one</li>
+              <li>AI in the loop for speed, testing, and reliability</li>
+            </ul>
+          </div>
+          <div class="about-visual reveal">
+            <span class="orb a"></span><span class="orb b"></span>
+            <div class="mini-stat"><span class="num grad-txt">2019</span><span>Building on-chain since</span></div>
+            <div class="mini-stat"><span class="num grad-txt">4</span><span>Continents served</span></div>
+            <div class="mini-stat"><span class="num grad-txt">24/7</span><span>Monitored infrastructure</span></div>
+          </div>
         </div>
       </section>
 
-      <!-- ===================== PORTFOLIO ===================== -->
-      <section id="portfolio" class="section portfolio">
-        <header class="section-head" data-parallax="0.15">
-          <p class="kicker">Selected Work</p>
-          <h2>Eight platforms shaping cross-chain &amp; FinTech.</h2>
-          <p class="section-sub">
-            Each card opens a dedicated project page with full-resolution video and an image gallery. Drop
-            your media into <code>projects/&lt;slug&gt;.html</code> using the marked placeholders.
-          </p>
-        </header>
+      <!-- ===================== SERVICES ===================== -->
+      <section id="services" class="section">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">What we do</p>
+            <h2>Four disciplines, one integrated team.</h2>
+            <p>End-to-end capability across the stack you need to launch and scale a modern on-chain product.</p>
+          </div>
+          <div class="services-grid">
+            <article class="svc-card tilt reveal">
+              <div class="tilt-inner">
+                <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 15V9h3a2 2 0 0 1 0 4H8"/></svg></div>
+                <h3>Pi Network Apps</h3>
+                <p>Production-grade applications for the Pi ecosystem — KYC-aware utilities, marketplaces, and Pioneer-first experiences built against the Pi SDK and Mainnet.</p>
+                <div class="svc-tags"><span>Pi SDK</span><span>Mainnet</span><span>Payments</span><span>KYC</span></div>
+              </div>
+            </article>
+            <article class="svc-card tilt reveal">
+              <div class="tilt-inner">
+                <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="4"/></svg></div>
+                <h3>Web3 &amp; Cross-Chain</h3>
+                <p>Interoperability layers, bridges, and routing intelligence that unify EVM, Cosmos, Solana, and emerging L1s into one composable surface for users and institutions.</p>
+                <div class="svc-tags"><span>Bridges</span><span>IBC</span><span>Routing</span><span>Smart Contracts</span></div>
+              </div>
+            </article>
+            <article class="svc-card tilt reveal">
+              <div class="tilt-inner">
+                <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+                <h3>FinTech &amp; GovTech</h3>
+                <p>Compliant payment rails, tokenization platforms, and digital-identity infrastructure delivered to private-sector challengers and government modernization programs.</p>
+                <div class="svc-tags"><span>Settlement</span><span>Tokenization</span><span>Digital ID</span><span>Compliance</span></div>
+              </div>
+            </article>
+            <article class="svc-card tilt reveal">
+              <div class="tilt-inner">
+                <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg></div>
+                <h3>AI-Accelerated Engineering</h3>
+                <p>AI woven into design, testing, and delivery — audits, anomaly detection, and copilots that let a lean team ship enterprise-grade software faster and safer.</p>
+                <div class="svc-tags"><span>Copilots</span><span>ML Security</span><span>Automation</span><span>QA</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
-        <div class="portfolio-grid">
-          <!-- 1 -->
-          <a class="project-card" href="projects/pi-pay.html">
-            <div class="card-media" data-thumb="pi-pay">
-              <span class="card-tag">Pi Network</span>
-            </div>
-            <div class="card-body">
-              <h3>Pi Pay Gateway</h3>
-              <p>Pioneer-first checkout SDK for Pi mainnet merchants.</p>
-              <span class="card-link">View project →</span>
-            </div>
-          </a>
-          <!-- 2 -->
-          <a class="project-card" href="projects/cross-chain-hub.html">
-            <div class="card-media" data-thumb="cross-chain-hub">
-              <span class="card-tag">Web3</span>
-            </div>
-            <div class="card-body">
-              <h3>Cross-Chain Hub</h3>
-              <p>Unified routing across EVM, Cosmos, and Solana liquidity.</p>
-              <span class="card-link">View project →</span>
-            </div>
-          </a>
-          <!-- 3 -->
-          <a class="project-card" href="projects/defi-orbit.html">
-            <div class="card-media" data-thumb="defi-orbit">
-              <span class="card-tag">DeFi</span>
-            </div>
-            <div class="card-body">
-              <h3>DeFi Orbit</h3>
-              <p>3D liquidity navigator for institutional onboarding.</p>
-              <span class="card-link">View project →</span>
-            </div>
-          </a>
-          <!-- 4 -->
-          <a class="project-card" href="projects/sovereign-id.html">
-            <div class="card-media" data-thumb="sovereign-id">
-              <span class="card-tag">GovTech</span>
-            </div>
-            <div class="card-body">
-              <h3>Sovereign ID</h3>
-              <p>Government-grade digital identity on a permissioned chain.</p>
-              <span class="card-link">View project →</span>
-            </div>
-          </a>
-          <!-- 5 -->
-          <a class="project-card" href="projects/treasury-link.html">
-            <div class="card-media" data-thumb="treasury-link">
-              <span class="card-tag">FinTech</span>
-            </div>
-            <div class="card-body">
-              <h3>Treasury Link</h3>
-              <p>Real-time cross-border settlement for corporate treasuries.</p>
-              <span class="card-link">View project →</span>
-            </div>
-          </a>
-          <!-- 6 -->
-          <a class="project-card" href="projects/bridge-sentinel.html">
-            <div class="card-media" data-thumb="bridge-sentinel">
-              <span class="card-tag">Security</span>
-            </div>
-            <div class="card-body">
-              <h3>Bridge Sentinel</h3>
-              <p>ML-driven anomaly detection for cross-chain bridges.</p>
-              <span class="card-link">View project →</span>
-            </div>
-          </a>
-          <!-- 7 -->
-          <a class="project-card" href="projects/civic-ledger.html">
-            <div class="card-media" data-thumb="civic-ledger">
-              <span class="card-tag">Public Sector</span>
-            </div>
-            <div class="card-body">
-              <h3>Civic Ledger</h3>
-              <p>Transparent procurement records for municipal agencies.</p>
-              <span class="card-link">View project →</span>
-            </div>
-          </a>
-          <!-- 8 -->
-          <a class="project-card" href="projects/studio-grid.html">
-            <div class="card-media" data-thumb="studio-grid">
-              <span class="card-tag">Product</span>
-            </div>
-            <div class="card-body">
-              <h3>Studio Grid</h3>
-              <p>Operations command center for media-rich product teams.</p>
-              <span class="card-link">View project →</span>
-            </div>
-          </a>
+      <!-- ===================== PROCESS ===================== -->
+      <section id="process" class="section">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">How we work</p>
+            <h2>From idea to mainnet, without the drama.</h2>
+            <p>A tight, transparent process that keeps stakeholders aligned and shipping predictable.</p>
+          </div>
+          <div class="steps">
+            <div class="step reveal"><h3>Discover</h3><p>Workshops to pin down goals, users, threat models, and regulatory constraints before a line of code.</p></div>
+            <div class="step reveal"><h3>Architect</h3><p>Protocol selection, security design, and a build plan you can actually take to a board or a regulator.</p></div>
+            <div class="step reveal"><h3>Build</h3><p>Iterative sprints with AI-in-the-loop testing, on-chain audits, and demos you can touch every week.</p></div>
+            <div class="step reveal"><h3>Ship &amp; Scale</h3><p>Mainnet launch, monitoring, and ongoing optimization so the platform stays fast and reliable.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== WORK ===================== -->
+      <section id="work" class="section">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Selected work</p>
+            <h2>Eight platforms shaping cross-chain &amp; FinTech.</h2>
+            <p>Each project opens a dedicated page with full-resolution video and an image gallery.</p>
+          </div>
+          <div class="work-grid">
+            <a class="work-card tilt reveal" href="projects/pi-pay.html">
+              <div class="tilt-inner" style="display:flex;flex-direction:column;height:100%">
+                <div class="work-media"><span class="work-tag">Pi Network</span><span class="glyph">π</span></div>
+                <div class="work-body"><h3>Pi Pay Gateway</h3><p>Pioneer-first checkout SDK for Pi mainnet merchants.</p><span class="work-link">View project →</span></div>
+              </div>
+            </a>
+            <a class="work-card tilt reveal" href="projects/cross-chain-hub.html">
+              <div class="tilt-inner" style="display:flex;flex-direction:column;height:100%">
+                <div class="work-media"><span class="work-tag">Web3</span><span class="glyph">⛓</span></div>
+                <div class="work-body"><h3>Cross-Chain Hub</h3><p>Unified routing across EVM, Cosmos, and Solana liquidity.</p><span class="work-link">View project →</span></div>
+              </div>
+            </a>
+            <a class="work-card tilt reveal" href="projects/defi-orbit.html">
+              <div class="tilt-inner" style="display:flex;flex-direction:column;height:100%">
+                <div class="work-media"><span class="work-tag">DeFi</span><span class="glyph">◎</span></div>
+                <div class="work-body"><h3>DeFi Orbit</h3><p>3D liquidity navigator for institutional onboarding.</p><span class="work-link">View project →</span></div>
+              </div>
+            </a>
+            <a class="work-card tilt reveal" href="projects/sovereign-id.html">
+              <div class="tilt-inner" style="display:flex;flex-direction:column;height:100%">
+                <div class="work-media"><span class="work-tag">GovTech</span><span class="glyph">🛡</span></div>
+                <div class="work-body"><h3>Sovereign ID</h3><p>Government-grade digital identity on a permissioned chain.</p><span class="work-link">View project →</span></div>
+              </div>
+            </a>
+            <a class="work-card tilt reveal" href="projects/treasury-link.html">
+              <div class="tilt-inner" style="display:flex;flex-direction:column;height:100%">
+                <div class="work-media"><span class="work-tag">FinTech</span><span class="glyph">₿</span></div>
+                <div class="work-body"><h3>Treasury Link</h3><p>Real-time cross-border settlement for corporate treasuries.</p><span class="work-link">View project →</span></div>
+              </div>
+            </a>
+            <a class="work-card tilt reveal" href="projects/bridge-sentinel.html">
+              <div class="tilt-inner" style="display:flex;flex-direction:column;height:100%">
+                <div class="work-media"><span class="work-tag">Security</span><span class="glyph">👁</span></div>
+                <div class="work-body"><h3>Bridge Sentinel</h3><p>ML-driven anomaly detection for cross-chain bridges.</p><span class="work-link">View project →</span></div>
+              </div>
+            </a>
+            <a class="work-card tilt reveal" href="projects/civic-ledger.html">
+              <div class="tilt-inner" style="display:flex;flex-direction:column;height:100%">
+                <div class="work-media"><span class="work-tag">Public Sector</span><span class="glyph">🏛</span></div>
+                <div class="work-body"><h3>Civic Ledger</h3><p>Transparent procurement records for municipal agencies.</p><span class="work-link">View project →</span></div>
+              </div>
+            </a>
+            <a class="work-card tilt reveal" href="projects/studio-grid.html">
+              <div class="tilt-inner" style="display:flex;flex-direction:column;height:100%">
+                <div class="work-media"><span class="work-tag">Product</span><span class="glyph">▦</span></div>
+                <div class="work-body"><h3>Studio Grid</h3><p>Operations command center for media-rich product teams.</p><span class="work-link">View project →</span></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== STACK ===================== -->
+      <section class="section" style="padding-top:0">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Our stack</p>
+            <h2>Battle-tested tools, chosen per problem.</h2>
+          </div>
+          <div class="stack-grid reveal">
+            <span>Solidity</span><span>Rust</span><span>Go</span><span>TypeScript</span><span>Node.js</span>
+            <span>React</span><span>Next.js</span><span>Three.js</span><span>Pi SDK</span><span>Hardhat</span>
+            <span>Foundry</span><span>Cosmos SDK</span><span>Anchor</span><span>The Graph</span><span>IPFS</span>
+            <span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Kubernetes</span><span>AWS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== STATS ===================== -->
+      <section class="section" style="padding-top:0">
+        <div class="wrap">
+          <div class="stats-grid reveal">
+            <div class="stat-box"><span class="num" data-count="40" data-suffix="+">0</span><span class="lbl">Cross-chain deployments</span></div>
+            <div class="stat-box"><span class="num" data-count="12" data-suffix="">0</span><span class="lbl">Gov &amp; enterprise clients</span></div>
+            <div class="stat-box"><span class="num" data-count="99.9" data-suffix="%">0</span><span class="lbl">Platform reliability</span></div>
+            <div class="stat-box"><span class="num" data-count="8" data-suffix="">0</span><span class="lbl">Pi Network releases</span></div>
+          </div>
         </div>
       </section>
 
       <!-- ===================== TESTIMONIALS ===================== -->
-      <section id="testimonials" class="section testimonials">
-        <header class="section-head" data-parallax="0.15">
-          <p class="kicker">What partners say</p>
-          <h2>Trusted by founders, banks, and ministries.</h2>
-        </header>
+      <section id="voices" class="section">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">What partners say</p>
+            <h2>Trusted by founders, banks, and ministries.</h2>
+          </div>
+          <div class="carousel reveal" data-carousel>
+            <div class="carousel-track" data-track>
+              <figure class="quote-card active"><blockquote>“DevWright Labs delivered our Pi Network rollout in record time. Their team blends product taste with serious blockchain depth.”</blockquote><cite>— Head of Product, Pioneer Marketplace</cite></figure>
+              <figure class="quote-card"><blockquote>“The cross-chain routing layer they built is now core to our institutional desk. Reliability has been flawless.”</blockquote><cite>— CTO, Aether Finance</cite></figure>
+              <figure class="quote-card"><blockquote>“A rare partner that understands both regulator expectations and engineering excellence. Our ministry roadmap accelerated.”</blockquote><cite>— Director of Digital Services, Ministry of Finance</cite></figure>
+              <figure class="quote-card"><blockquote>“Their 3D product visualizations made our investor story land. Series B closed two weeks later.”</blockquote><cite>— Founder, Quantum Ledger Systems</cite></figure>
+            </div>
+            <div class="carousel-dots" data-dots aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
 
-        <div class="carousel" data-carousel>
-          <button class="carousel-btn prev" type="button" data-carousel-prev aria-label="Previous testimonial">‹</button>
-          <ul class="carousel-track" data-carousel-track>
-            <li class="quote-card">
-              <blockquote>
-                “DevWright Labs delivered our Pi Network rollout in record time. Their team blends product
-                taste with serious blockchain depth.”
-              </blockquote>
-              <cite>— Head of Product, Pioneer Marketplace</cite>
-            </li>
-            <li class="quote-card">
-              <blockquote>
-                “The cross-chain routing layer they built is now core to our institutional desk. Reliability
-                has been flawless.”
-              </blockquote>
-              <cite>— CTO, Aether Finance</cite>
-            </li>
-            <li class="quote-card">
-              <blockquote>
-                “A rare partner that understands both regulator expectations and engineering excellence. Our
-                ministry roadmap accelerated.”
-              </blockquote>
-              <cite>— Director of Digital Services, Ministry of Finance</cite>
-            </li>
-            <li class="quote-card">
-              <blockquote>
-                “Their 3D product visualizations made our investor story land. Series B closed two weeks
-                later.”
-              </blockquote>
-              <cite>— Founder, Quantum Ledger Systems</cite>
-            </li>
-          </ul>
-          <button class="carousel-btn next" type="button" data-carousel-next aria-label="Next testimonial">›</button>
-          <div class="carousel-dots" data-carousel-dots aria-hidden="true"></div>
+      <!-- ===================== WHY ===================== -->
+      <section class="section" style="padding-top:0">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="kicker">Why DevWright</p>
+            <h2>Senior team. Serious outcomes.</h2>
+          </div>
+          <div class="why-grid">
+            <div class="why-card reveal"><div class="why-ic">🔒</div><h3>Security-first</h3><p>Threat modeling, audits, and monitored infrastructure are the default, not an add-on.</p></div>
+            <div class="why-card reveal"><div class="why-ic">⚡</div><h3>AI-accelerated</h3><p>We ship enterprise-grade software at startup speed by keeping AI in the delivery loop.</p></div>
+            <div class="why-card reveal"><div class="why-ic">🏛</div><h3>Regulation-ready</h3><p>Built for the realities of banks and government — compliance and auditability from day one.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CTA ===================== -->
+      <section class="section" style="padding-top:0">
+        <div class="wrap">
+          <div class="cta-panel reveal">
+            <h2>Let's build your platform.</h2>
+            <p>Tell us about your Pi Network app, cross-chain product, or FinTech idea. We respond within one business day.</p>
+            <div class="hero-cta"><a class="btn btn-primary btn-lg" href="#contact">Start a project <span class="arrow">→</span></a><a class="btn btn-ghost btn-lg" href="contact.html">Contact page</a></div>
+          </div>
         </div>
       </section>
 
       <!-- ===================== CONTACT ===================== -->
-      <section id="contact" class="section contact">
-        <header class="section-head" data-parallax="0.15">
-          <p class="kicker">Contact</p>
-          <h2>Tell us about your platform.</h2>
-          <p class="section-sub">
-            We respond within one business day. For deeper briefs, attach materials on the dedicated
-            <a href="contact.html">contact page</a>.
-          </p>
-        </header>
-
-        <form class="contact-form" id="contactForm" novalidate>
-          <div class="field">
-            <label for="cName">Name</label>
-            <input id="cName" name="name" type="text" autocomplete="name" required />
+      <section id="contact" class="section" style="padding-top:0">
+        <div class="wrap contact-grid">
+          <div class="contact-copy reveal">
+            <p class="kicker">Contact</p>
+            <h2>Tell us about your platform.</h2>
+            <p>Whether you're a founder, a bank, or a ministry — we'd love to hear what you're building.</p>
+            <div class="contact-list">
+              <a href="mailto:hello@devwrightlabs.in"><span class="ic">✉</span><span><strong>hello@devwrightlabs.in</strong><small>Email us anytime</small></span></a>
+              <div><span class="ic">🌐</span><span><strong>devwrightlabs.in</strong><small>Pi Network · Web3 · FinTech</small></span></div>
+              <div><span class="ic">⏱</span><span><strong>~1 business day</strong><small>Typical response time</small></span></div>
+            </div>
           </div>
-          <div class="field">
-            <label for="cEmail">Email</label>
-            <input id="cEmail" name="email" type="email" autocomplete="email" required />
-          </div>
-          <div class="field">
-            <label for="cCompany">Company / Agency</label>
-            <input id="cCompany" name="company" type="text" autocomplete="organization" />
-          </div>
-          <div class="field field-wide">
-            <label for="cMessage">Message</label>
-            <textarea id="cMessage" name="message" rows="5" required></textarea>
-          </div>
-          <div class="field field-wide form-actions">
-            <button class="btn btn-primary" type="submit">Send Message</button>
-            <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-          </div>
-        </form>
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="field"><label for="cName">Name</label><input id="cName" name="name" type="text" autocomplete="name" required /></div>
+            <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field wide"><label for="cCompany">Company / Agency</label><input id="cCompany" name="company" type="text" autocomplete="organization" /></div>
+            <div class="field wide"><label for="cMessage">Message</label><textarea id="cMessage" name="message" rows="5" required></textarea></div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">Send message <span class="arrow">→</span></button><p class="form-status" data-form-status role="status" aria-live="polite"></p></div>
+          </form>
+        </div>
       </section>
     </main>
 
+    <!-- ===================== FOOTER ===================== -->
     <footer class="site-footer">
-      <p>© <span id="year"></span> DevWright Labs · Engineered for the interoperable economy.</p>
-      <nav aria-label="Footer">
-        <a href="#about">About</a>
-        <a href="#portfolio">Work</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+      <div class="wrap footer-inner">
+        <p>© <span id="year"></span> DevWright Labs · Engineered for the interoperable economy.</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="contact.html">Contact</a>
+        </nav>
+      </div>
     </footer>
 
-    <!-- ============================================================
-         DEPENDENCIES (vendored locally — no build step, no CDN)
-         · three r160                 — 3D background scene
-         · gsap 3.12.5 + ScrollTrigger — scroll-driven scrub + parallax
-         See vendor/*.LICENSE for attribution.
-         ============================================================ -->
+    <!-- Dependencies: vendored locally, no build step, no CDN -->
     <script src="vendor/three.min.js"></script>
     <script src="vendor/gsap.min.js"></script>
     <script src="vendor/ScrollTrigger.min.js"></script>
