@@ -1,0 +1,11 @@
+# Secrets — NEVER commit runtime config with live credentials.
+api/config.php
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+
+# Local build archives
+*.tar.gz
+*.zip

@@ -1,0 +1,20 @@
+# DevWright Labs — API hardening
+# Deny direct HTTP access to config, libs, migrations, and dotfiles.
+# Endpoints (contact.php, leads.php, migrate.php) remain reachable.
+
+<FilesMatch "\.(sql|md|env)$">
+  Require all denied
+</FilesMatch>
+
+<Files "config.php">
+  Require all denied
+</Files>
+
+# Block the lib/ and migrations/ directories entirely from the web.
+RedirectMatch 404 ^/api/lib/.*$
+RedirectMatch 404 ^/api/migrations/.*$
+
+# Never list directories.
+Options -Indexes
+
+# Default JSON-friendly CORS is same-origin (no ACAO header emitted here).

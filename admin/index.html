@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Leads · DevWright Labs Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .admin-shell { max-width: 1100px; margin: 0 auto; padding: 120px 24px 60px; position: relative; z-index: 2; }
+      .admin-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+      .admin-head h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+      .token-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+      .token-row input { flex: 1; min-width: 240px; background: rgba(0,0,0,.25); border: 1px solid var(--brd); border-radius: 12px; padding: .75rem 1rem; color: var(--txt); font-family: inherit; }
+      .token-row input:focus { outline: none; border-color: var(--g1); }
+      .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+      .toolbar select { background: rgba(0,0,0,.25); border: 1px solid var(--brd); border-radius: 999px; padding: .55rem 1rem; color: var(--txt); font-family: inherit; }
+      .stat-pill { font-size: .85rem; color: var(--muted); border: 1px solid var(--brd); border-radius: 999px; padding: .45rem .9rem; }
+      .lead { border: 1px solid var(--brd); border-radius: var(--r); background: var(--panel); padding: 20px 22px; margin-bottom: 14px; }
+      .lead-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+      .lead-top h3 { font-size: 1.1rem; }
+      .lead-meta { color: var(--muted-2); font-size: .82rem; }
+      .lead a.mail { color: var(--g1); font-size: .9rem; }
+      .lead .company { color: var(--muted); font-size: .9rem; margin: .2rem 0 .7rem; }
+      .lead .msg { color: var(--txt); white-space: pre-wrap; line-height: 1.55; }
+      .badge { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--brd); border-radius: 999px; padding: .22rem .55rem; color: var(--c2); }
+      .empty, .loading, .err { text-align: center; padding: 60px 20px; color: var(--muted); }
+      .err { color: #ff8f8f; }
+      .skeleton { height: 96px; border-radius: var(--r); border: 1px solid var(--brd); background: linear-gradient(100deg, rgba(255,255,255,.03) 30%, rgba(255,255,255,.07) 50%, rgba(255,255,255,.03) 70%); background-size: 200% 100%; animation: sk 1.3s infinite; margin-bottom: 14px; }
+      @keyframes sk { to { background-position: -200% 0; } }
+    </style>
+  </head>
+  <body>
+    <div class="webgl-wrap" aria-hidden="true"><canvas id="scene"></canvas></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <main class="admin-shell">
+      <div class="admin-head">
+        <h1>Leads <span class="grad-txt">·</span> DevWright Admin</h1>
+        <a class="btn btn-ghost" href="../index.html">← Site</a>
+      </div>
+
+      <div class="token-row">
+        <input id="token" type="password" placeholder="Paste admin token…" autocomplete="off" />
+        <button class="btn btn-primary" id="loadBtn" type="button">Load leads</button>
+      </div>
+
+      <div class="toolbar">
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="">All statuses</option>
+          <option value="new">New</option>
+          <option value="read">Read</option>
+          <option value="archived">Archived</option>
+          <option value="spam">Spam</option>
+        </select>
+        <span class="stat-pill" id="countPill">—</span>
+      </div>
+
+      <div id="list" aria-live="polite"></div>
+    </main>
+
+    <script src="../vendor/three.min.js"></script>
+    <script src="../script.js"></script>
+    <script>
+      (function () {
+        var tokenEl = document.getElementById("token");
+        var loadBtn = document.getElementById("loadBtn");
+        var statusEl = document.getElementById("statusFilter");
+        var listEl = document.getElementById("list");
+        var countPill = document.getElementById("countPill");
+
+        // Remember token locally (this device only) for convenience.
+        try { tokenEl.value = localStorage.getItem("dw_admin_token") || ""; } catch (e) {}
+
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function skeletons() {
+          listEl.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+        }
+        function fmtDate(s) {
+          try { return new Date(s.replace(" ", "T") + "Z").toLocaleString(); } catch (e) { return s; }
+        }
+
+        function render(data) {
+          countPill.textContent = data.total + (data.total === 1 ? " lead" : " leads");
+          if (!data.items || !data.items.length) {
+            listEl.innerHTML = '<div class="empty">No leads yet. When someone submits the contact form, it lands here.</div>';
+            return;
+          }
+          listEl.innerHTML = data.items.map(function (l) {
+            return (
+              '<article class="lead">' +
+                '<div class="lead-top">' +
+                  '<h3>' + esc(l.name) + ' <span class="badge">' + esc(l.status) + '</span></h3>' +
+                  '<span class="lead-meta">#' + esc(l.id) + ' · ' + esc(fmtDate(l.created_at)) + '</span>' +
+                '</div>' +
+                '<a class="mail" href="mailto:' + esc(l.email) + '">' + esc(l.email) + '</a>' +
+                (l.company ? '<div class="company">' + esc(l.company) + '</div>' : '<div class="company">—</div>') +
+                '<div class="msg">' + esc(l.message) + '</div>' +
+              '</article>'
+            );
+          }).join("");
+        }
+
+        function load() {
+          var token = tokenEl.value.trim();
+          if (!token) { listEl.innerHTML = '<div class="err">Enter your admin token first.</div>'; return; }
+          try { localStorage.setItem("dw_admin_token", token); } catch (e) {}
+          skeletons();
+          countPill.textContent = "…";
+          var url = "../api/leads.php?token=" + encodeURIComponent(token) +
+                    "&status=" + encodeURIComponent(statusEl.value) + "&limit=200";
+          fetch(url, { headers: { "Accept": "application/json" } })
+            .then(function (r) {
+              if (r.status === 401) throw new Error("Unauthorized — check your token.");
+              if (!r.ok) throw new Error("Request failed (" + r.status + ").");
+              return r.json();
+            })
+            .then(render)
+            .catch(function (e) {
+              countPill.textContent = "—";
+              listEl.innerHTML = '<div class="err">' + esc(e.message) + '</div>';
+            });
+        }
+
+        loadBtn.addEventListener("click", load);
+        statusEl.addEventListener("change", load);
+        tokenEl.addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
+        if (tokenEl.value) load();
+      })();
+    </script>
+  </body>
+</html>

@@ -40,6 +40,10 @@
       </p>
 
       <form class="contact-form" id="contactForm" novalidate>
+        <div class="field" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <label for="hpWebsite">Leave this field empty</label>
+          <input id="hpWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="field">
           <label for="name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required />

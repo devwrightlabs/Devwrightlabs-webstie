@@ -164,22 +164,92 @@
   }
 
   /* ============================================================
-     CONTACT form (front-end only demo handler)
+     CONTACT form — live, full-stack submission to /api/contact.php
+     States: idle → submitting (disabled + spinner text) → success | error.
+     Field-level errors surface under the status line. Honeypot: #hpWebsite.
      ============================================================ */
   const form = doc.getElementById("contactForm");
   if (form) {
     const status = form.querySelector("[data-form-status]");
-    form.addEventListener("submit", (e) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const btnLabel = submitBtn ? submitBtn.innerHTML : "";
+    // Resolve the API path relative to site root so it works from / and /contact.html
+    const apiPath = new URL("api/contact.php", location.origin + "/").href;
+
+    const setStatus = (msg, kind) => {
+      if (!status) return;
+      status.textContent = msg;
+      status.style.color = kind === "error" ? "#ff8f8f" : kind === "ok" ? "" : "var(--muted)";
+    };
+    const setBusy = (busy) => {
+      if (!submitBtn) return;
+      submitBtn.disabled = busy;
+      submitBtn.style.opacity = busy ? "0.7" : "";
+      submitBtn.style.pointerEvents = busy ? "none" : "";
+      submitBtn.innerHTML = busy ? "Sending\u2026" : btnLabel;
+    };
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = form.querySelector("#cName");
-      const email = form.querySelector("#cEmail");
-      const msg = form.querySelector("#cMessage");
-      if (!name.value.trim() || !email.value.trim() || !msg.value.trim()) {
-        if (status) { status.style.color = "#ff8080"; status.textContent = "Please fill in name, email, and message."; }
+
+      // Support both id conventions (cName/name) across pages.
+      const get = (a, b) => form.querySelector(a) || form.querySelector(b);
+      const nameEl = get("#cName", "#name");
+      const emailEl = get("#cEmail", "#email");
+      const companyEl = get("#cCompany", "#company");
+      const msgEl = get("#cMessage", "#message");
+      const honey = form.querySelector("#hpWebsite");
+
+      const payload = {
+        name: nameEl ? nameEl.value.trim() : "",
+        email: emailEl ? emailEl.value.trim() : "",
+        company: companyEl ? companyEl.value.trim() : "",
+        message: msgEl ? msgEl.value.trim() : "",
+        website: honey ? honey.value : "", // honeypot (should be empty)
+      };
+
+      // Lightweight client-side pre-check (server is authoritative).
+      if (!payload.name || !payload.email || !payload.message) {
+        setStatus("Please fill in your name, email, and message.", "error");
         return;
       }
-      if (status) { status.style.color = ""; status.textContent = "Thanks — we'll be in touch within one business day."; }
-      form.reset();
+
+      setBusy(true);
+      setStatus("Sending your message\u2026", "idle");
+
+      try {
+        const ctrl = new AbortController();
+        const timeout = setTimeout(() => ctrl.abort(), 15000);
+        const res = await fetch(apiPath, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal,
+        });
+        clearTimeout(timeout);
+
+        let data = {};
+        try { data = await res.json(); } catch (_) {}
+
+        if (res.ok && data.ok) {
+          setStatus(data.message || "Thanks \u2014 we'll be in touch within one business day.", "ok");
+          form.reset();
+        } else if (res.status === 422 && data.fields) {
+          const first = Object.values(data.fields)[0];
+          setStatus(first || "Please check the form and try again.", "error");
+        } else if (res.status === 429) {
+          setStatus(data.message || "Too many messages right now \u2014 please try again shortly.", "error");
+        } else {
+          setStatus(data.message || "Something went wrong. Email hello@devwrightlabs.in and we'll fix it.", "error");
+        }
+      } catch (err) {
+        const msg = err && err.name === "AbortError"
+          ? "That took too long \u2014 check your connection and try again."
+          : "Network error \u2014 please try again, or email hello@devwrightlabs.in.";
+        setStatus(msg, "error");
+      } finally {
+        setBusy(false);
+      }
     });
   }
 
