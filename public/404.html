@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>404 — Page Not Found | DevWright Labs</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #FAF9F6;
+        color: #111827;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.6;
+      }
+      .card {
+        width: 100%;
+        max-width: 520px;
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 20px;
+        padding: 32px 28px;
+        box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+      }
+      .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #5B21B6;
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 32px;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin: 0 0 12px;
+      }
+      p {
+        color: #4B5563;
+        font-size: 16px;
+        margin: 0 0 24px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+      }
+      .primary {
+        background: #5B21B6;
+        color: #FFFFFF;
+      }
+      .secondary {
+        background: #F5F3FF;
+        color: #5B21B6;
+        border: 1px solid #DDD6FE;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <p class="kicker">Error 404 · Not Found</p>
+      <h1>That page doesn’t exist.</h1>
+      <p>The URL you opened isn’t part of DevWright Labs. Head back to the homepage, browse all five products, or check the studio changelog.</p>
+      <div class="actions">
+        <a class="primary" href="/">Back to Home</a>
+        <a class="secondary" href="/products">All 5 Products</a>
+        <a class="secondary" href="/changelog">Changelog</a>
+      </div>
+    </main>
+  </body>
+</html>
