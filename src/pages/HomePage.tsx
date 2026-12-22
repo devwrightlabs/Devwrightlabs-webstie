@@ -1,253 +1,420 @@
 import React, { useState } from "react";
-import { ArrowRight, Mail } from "lucide-react";
-import { CHANGELOG_ENTRIES, FLEET_ROLES, PRODUCTS, STUDIO_LANES } from "../data/siteData";
-import { ProductCard } from "../components/ProductCard";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  Mail,
+} from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  CRAFT_PRINCIPLES,
+  FAQ_ITEMS,
+  PRODUCTS,
+  STUDIO_LANES,
+} from "../data/siteData";
+import { ProductCard, ProductIcon } from "../components/ProductCard";
 
 interface HomePageProps {
   navigate: (path: string) => void;
 }
 
+const INQUIRY_PRESETS = [
+  {
+    id: "pi-web3",
+    label: "Pi / Web3 App",
+    subject: "DevWright Labs — Pi Network or Web3 Project",
+    body: "Hi DevWright Labs,\n\nI'd like to discuss a Pi Network or Web3 product build.\n\nWhat I'm building:\nTimeline:",
+  },
+  {
+    id: "bahamas-smb",
+    label: "Bahamian SMB Website",
+    subject: "DevWright Labs — Bahamian SMB Web & Payments",
+    body: "Hi DevWright Labs,\n\nI run a business in the Bahamas and want to talk about a website, booking flow, or payment integration.\n\nBusiness name:\nWhat we need:",
+  },
+  {
+    id: "custom-ai",
+    label: "Custom Software & AI",
+    subject: "DevWright Labs — Custom Software / AI Inquiry",
+    body: "Hi DevWright Labs,\n\nI'd like to discuss a custom SaaS, web app, or AI engineering project.\n\nProject overview:\nGoals:",
+  },
+];
+
 export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
-  const [activeRoleIdx, setActiveRoleIdx] = useState(0);
-  const [activeLaneId, setActiveLaneId] = useState(STUDIO_LANES[0].id);
+  const [filter, setFilter] = useState<"all" | "flagship" | "services">("all");
+  const [openFaq, setOpenFaq] = useState<number>(0);
+  const [presetId, setPresetId] = useState<string>(INQUIRY_PRESETS[0].id);
+  const [copied, setCopied] = useState<boolean>(false);
 
-  const activeRole = FLEET_ROLES[activeRoleIdx];
-  const activeLane = STUDIO_LANES.find((l) => l.id === activeLaneId) ?? STUDIO_LANES[0];
+  const flagshipApps = PRODUCTS.filter((p) => p.track === "flagship");
+  const visibleProducts =
+    filter === "all"
+      ? PRODUCTS
+      : PRODUCTS.filter((p) => p.track === filter);
 
-  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    navigate(href);
+  const activePreset =
+    INQUIRY_PRESETS.find((p) => p.id === presetId) ?? INQUIRY_PRESETS[0];
+
+  const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    activePreset.subject
+  )}&body=${encodeURIComponent(activePreset.body)}`;
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
+    }
   };
 
   return (
     <>
-      <section className="hero-section">
+      {/* Editorial Hero */}
+      <section className="hero-band">
         <div className="shell hero-grid">
           <div>
-            <p className="kicker">Pi Network Flagship · Crypto &amp; Web3 · Software &amp; AI Studio</p>
-            <h1 className="page-title">Built by a fleet. Ready for Web3 &amp; beyond.</h1>
-            <p className="lede">
-              DevWright Labs is an AI-powered software engineering studio led by a solo founder. We
-              build practical hosting, marketplaces, SaaS payment rails, and non-custodial on-chain
-              intelligence — with Pi Network as our flagship lineup, and open to broader Crypto/Web3
-              and general software &amp; AI projects.
+            <span className="hero-pill">
+              <span className="hero-pill-dot" aria-hidden="true" />
+              Nassau, Bahamas · AI-Powered Software Studio
+            </span>
+
+            <h1 className="hero-title">
+              Software built to ship — from{" "}
+              <span className="hero-title-accent">Pi Network</span> to the open web.
+            </h1>
+
+            <p className="hero-lede">
+              DevWright Labs is an all-inclusive AI-powered software studio. Our flagship lineup
+              delivers five live Pi Network products — hosting, dollar-pegged payments, P2P
+              commerce, freelance work, and on-chain security — alongside custom Crypto/Web3, AI,
+              and Bahamian SMB Web &amp; Payments.
             </p>
 
-            <div className="pillar-strip" aria-label="Core studio capabilities">
-              <span className="pillar-chip">Hosting</span>
-              <span className="pillar-chip">Marketplaces</span>
-              <span className="pillar-chip">SaaS Payment Rails</span>
-              <span className="pillar-chip">On-Chain Intelligence</span>
-              <span className="pillar-chip">AI &amp; Web Builds</span>
-            </div>
-
-            <div className="btn-row">
-              <a href="#products" className="btn btn-primary">
-                <span>Explore all 5 products</span>
-                <ArrowRight size={16} aria-hidden="true" />
+            <div className="hero-cta-row">
+              <a
+                href="#products"
+                className="btn btn-primary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
+                <span>Explore Live Products</span>
+                <ArrowRight size={17} />
               </a>
               <a
-                href="/changelog"
+                href="/contact"
                 className="btn btn-secondary"
-                onClick={(e) => handleLink(e, "/changelog")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate("/contact");
+                }}
               >
-                <span>Changelog &amp; build log</span>
+                Start a Project
               </a>
+            </div>
+
+            <div className="hero-trust-strip" aria-label="Studio facts">
+              <div className="trust-item">
+                <div className="trust-val">5 Live Apps</div>
+                <div className="trust-label">Pi Flagship Lineup</div>
+              </div>
+              <div className="trust-item">
+                <div className="trust-val">Pi Auth Only</div>
+                <div className="trust-label">Zero password bloat</div>
+              </div>
+              <div className="trust-item">
+                <div className="trust-val">Non-Custodial</div>
+                <div className="trust-label">SaaS developer tools</div>
+              </div>
+              <div className="trust-item">
+                <div className="trust-val">Nassau, BS</div>
+                <div className="trust-label">Global &amp; Bahamian SMB</div>
+              </div>
             </div>
           </div>
 
-          <aside className="fleet-panel" aria-label="AI Agent Fleet Pipeline">
-            <div className="fleet-header">
-              <span className="kicker" style={{ marginBottom: 0 }}>
-                Fleet Pipeline
+          {/* Interactive Live App Launcher */}
+          <aside className="launcher-card" aria-label="Live flagship app launcher">
+            <div className="launcher-head">
+              <span className="launcher-kicker">Flagship App Launcher</span>
+              <span className="launcher-badge">
+                <span className="live-dot" aria-hidden="true" />
+                Open in browser
               </span>
-              <span className="fleet-hint">Tap a role</span>
             </div>
-            <p className="fleet-sub">
-              One integrated production line from idea vetting to QA verification — founder sets
-              direction, AI agents execute every stage.
-            </p>
 
-            <div className="fleet-list" role="tablist" aria-label="Agent pipeline stages">
-              {FLEET_ROLES.map((role, idx) => (
-                <button
-                  key={role.num}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeRoleIdx}
-                  className={`fleet-step ${idx === activeRoleIdx ? "is-active" : ""}`}
-                  onClick={() => setActiveRoleIdx(idx)}
+            <div className="launcher-list">
+              {flagshipApps.map((app) => (
+                <a
+                  key={app.slug}
+                  href={app.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="launcher-row"
                 >
-                  <span className="fleet-num">{role.num}</span>
-                  <span className="fleet-step-text">
-                    <span className="fleet-step-name">{role.name}</span>
-                    <span className="fleet-step-role">{role.shortRole}</span>
-                  </span>
-                </button>
+                  <div className="launcher-row-left">
+                    <div className={`icon-badge icon-badge-sm accent-${app.accent}`}>
+                      <ProductIcon iconKey={app.iconKey} size={17} />
+                    </div>
+                    <div className="launcher-row-text">
+                      <div className="launcher-row-name">{app.name}</div>
+                      <div className="launcher-row-sub">{app.keyFact}</div>
+                    </div>
+                  </div>
+                  <ArrowUpRight size={17} className="launcher-row-arrow" aria-hidden="true" />
+                </a>
               ))}
             </div>
 
-            <div className="fleet-detail" role="tabpanel">
-              <p className="kicker" style={{ marginBottom: "0.35rem" }}>
-                {activeRole.num} · {activeRole.shortRole}
-              </p>
-              <h2 className="fleet-detail-title">{activeRole.name}</h2>
-              <p className="fleet-detail-desc">{activeRole.description}</p>
-              <div className="fleet-tags">
-                {activeRole.outputs.map((out) => (
-                  <span key={out} className="fleet-tag">
-                    {out}
-                  </span>
-                ))}
-              </div>
+            <div className="launcher-foot">
+              <span>Built for 375–430px iPhone &amp; Pi Browser</span>
+              <a
+                href="/products"
+                style={{ color: "var(--teal)", fontWeight: 600 }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate("/products");
+                }}
+              >
+                Full directory →
+              </a>
             </div>
           </aside>
         </div>
       </section>
 
-      <section className="section-block">
+      {/* Filterable Product & Services Showcase */}
+      <section id="products" className="section-band">
         <div className="shell">
-          <div className="section-head">
-            <p className="kicker">What We Build</p>
-            <h2 className="section-title">One studio across three engineering lanes.</h2>
-            <p className="lede">
-              Pi Network is where we prove our infrastructure first. Everything we build stays
-              chain-agnostic and extends naturally into Crypto/Web3 and general software &amp; AI.
-            </p>
-          </div>
-
-          <div className="lanes-grid" role="tablist" aria-label="Studio lanes">
-            {STUDIO_LANES.map((lane) => (
-              <button
-                key={lane.id}
-                type="button"
-                role="tab"
-                aria-selected={lane.id === activeLane.id}
-                className={`lane-tab ${lane.id === activeLane.id ? "is-active" : ""}`}
-                onClick={() => setActiveLaneId(lane.id)}
-              >
-                <span className="lane-badge">{lane.badge}</span>
-                <span className="lane-name">{lane.name}</span>
-                <span className="lane-sub">{lane.subtitle}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="lane-panel" role="tabpanel">
-            <h3>{activeLane.name}</h3>
-            <p>{activeLane.description}</p>
-            <ul className="lane-list">
-              {activeLane.deliverables.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="btn-row">
-              <a
-                href={activeLane.ctaHref}
-                className="btn btn-primary"
-                onClick={(e) => handleLink(e, activeLane.ctaHref)}
-              >
-                <span>{activeLane.ctaText}</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="products" className="section-block section-alt">
-        <div className="shell">
-          <div className="section-head section-head-row">
+          <div className="section-head section-head-split">
             <div>
-              <p className="kicker">Flagship Lineup · All 5 Live Previews</p>
-              <h2 className="section-title">Five live Pi Network products you can open today.</h2>
-              <p className="lede">
-                Every product below has a live Cloudflare Pages preview and a dedicated product page
-                documenting what is live today and how it is architected.
+              <p className="kicker">Products &amp; Studio Services</p>
+              <h2 className="section-title">Open any app and test it live.</h2>
+              <p className="section-sub" style={{ marginTop: 8 }}>
+                Five Pi Network flagship apps deployed on Cloudflare edge infrastructure, plus
+                dedicated web and payment engineering for Bahamian businesses.
               </p>
             </div>
-            <a
-              href="/products"
-              className="btn btn-secondary"
-              onClick={(e) => handleLink(e, "/products")}
-            >
-              <span>View product directory</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </a>
+
+            <div className="filter-bar" role="tablist" aria-label="Filter products and services">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === "all"}
+                className={`filter-pill ${filter === "all" ? "is-active" : ""}`}
+                onClick={() => setFilter("all")}
+              >
+                All ({PRODUCTS.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === "flagship"}
+                className={`filter-pill ${filter === "flagship" ? "is-active" : ""}`}
+                onClick={() => setFilter("flagship")}
+              >
+                Pi Flagship (5)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === "services"}
+                className={`filter-pill ${filter === "services" ? "is-active" : ""}`}
+                onClick={() => setFilter("services")}
+              >
+                Studio Services (1)
+              </button>
+            </div>
           </div>
 
           <div className="products-grid">
-            {PRODUCTS.map((product) => (
+            {visibleProducts.map((product) => (
               <ProductCard key={product.slug} product={product} navigate={navigate} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-block">
+      {/* All-Inclusive Studio Lanes */}
+      <section className="section-band section-band-warm">
         <div className="shell">
-          <div className="section-head section-head-row">
-            <div>
-              <p className="kicker">Build Log</p>
-              <h2 className="section-title">Recent engineering milestones.</h2>
-              <p className="lede">
-                Transparent updates across our infrastructure, marketplaces, and non-custodial
-                intelligence suite.
-              </p>
-            </div>
-            <a
-              href="/changelog"
-              className="btn btn-secondary"
-              onClick={(e) => handleLink(e, "/changelog")}
-            >
-              <span>Full changelog</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </a>
+          <div className="section-head">
+            <p className="kicker">What We Build</p>
+            <h2 className="section-title">Pi Network flagship. Open to Web3, AI &amp; local business.</h2>
+            <p className="section-sub">
+              Whether you are launching a Pioneer app, shipping a custom Web3 or AI tool, or
+              modernizing a Bahamian business online, we build production software end-to-end.
+            </p>
           </div>
 
-          <div className="changelog-list">
-            {CHANGELOG_ENTRIES.slice(0, 3).map((entry) => (
-              <article key={entry.id} className="changelog-card">
-                <div className="changelog-meta">
-                  <span className="changelog-cat">{entry.category}</span>
-                  <span className="changelog-date">{entry.date}</span>
-                  <span className="changelog-date">· {entry.product}</span>
+          <div className="lanes-grid">
+            {STUDIO_LANES.map((lane) => (
+              <article key={lane.id} className="lane-card">
+                <div className="lane-num">
+                  {lane.num} · {lane.badge}
                 </div>
-                <h3>{entry.title}</h3>
-                <p>{entry.summary}</p>
+                <h3 className="lane-title">{lane.name}</h3>
+                <p className="lane-desc">{lane.description}</p>
+                <ul className="check-list">
+                  {lane.deliverables.map((item) => (
+                    <li key={item}>
+                      <Check size={16} className="check-icon" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div style={{ paddingTop: 8 }}>
+                  <a
+                    href={lane.ctaHref}
+                    className="btn btn-secondary btn-sm"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(lane.ctaHref);
+                    }}
+                  >
+                    <span>{lane.ctaText}</span>
+                    <ArrowRight size={15} />
+                  </a>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-block section-alt">
+      {/* Craft Philosophy */}
+      <section className="section-band">
         <div className="shell">
-          <div className="info-card" style={{ padding: "2rem" }}>
-            <p className="kicker">Work With DevWright Labs</p>
-            <h2 className="section-title">Building on Pi, Web3, or modern web &amp; AI?</h2>
-            <p className="lede">
-              Whether you need Pi-native payment rails, a full-stack TypeScript web app, hosted
-              checkout for a Bahamian business, or post-hack blockchain incident tracing, reach out
-              directly.
+          <div className="section-head section-head-split">
+            <div>
+              <p className="kicker">Studio Craft</p>
+              <h2 className="section-title">Built like an everyday iPhone app, not a slide deck.</h2>
+            </div>
+            <a
+              href="/about"
+              className="btn btn-quiet btn-sm"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/about");
+              }}
+            >
+              <span>About DevWright Labs</span>
+              <ArrowRight size={15} />
+            </a>
+          </div>
+
+          <div className="craft-grid">
+            {CRAFT_PRINCIPLES.map((item) => (
+              <article key={item.num} className="craft-card">
+                <span className="craft-num">{item.num}</span>
+                <h3 className="craft-title">{item.title}</h3>
+                <p className="craft-body">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section-band section-band-warm">
+        <div className="shell faq-layout">
+          <div>
+            <p className="kicker">Questions</p>
+            <h2 className="section-title" style={{ marginTop: 8 }}>
+              Asked plainly.
+            </h2>
+            <p className="section-sub" style={{ marginTop: 12 }}>
+              Straight answers on our Pi Network apps, non-custodial architecture, refunds, and how
+              to work with our studio.
             </p>
-            <div className="btn-row">
-              <a
-                href="/contact"
-                className="btn btn-primary"
-                onClick={(e) => handleLink(e, "/contact")}
-              >
-                <Mail size={16} aria-hidden="true" />
-                <span>Start a conversation</span>
-              </a>
-              <a href="mailto:devwrightlabs@gmail.com" className="btn btn-secondary">
-                <span>devwrightlabs@gmail.com</span>
-              </a>
+          </div>
+
+          <div className="faq-list">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.question} className="faq-item">
+                  <button
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                  >
+                    <span>{item.question}</span>
+                    {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                  </button>
+                  {isOpen && <div className="faq-panel">{item.answer}</div>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Composer */}
+      <section className="section-band">
+        <div className="shell">
+          <div className="contact-panel">
+            <div>
+              <p className="kicker">Start a Project</p>
+              <h2 className="section-title" style={{ marginTop: 8 }}>
+                Write the studio directly.
+              </h2>
+              <p className="section-sub" style={{ marginTop: 12 }}>
+                Pick a track to pre-fill your email, or copy{" "}
+                <strong style={{ color: "var(--ink)" }}>{CONTACT_EMAIL}</strong> and write us
+                however you prefer.
+              </p>
+            </div>
+
+            <div>
+              <div className="intent-tabs" role="tablist" aria-label="Project type">
+                {INQUIRY_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={preset.id === presetId}
+                    className={`intent-tab ${preset.id === presetId ? "is-active" : ""}`}
+                    onClick={() => setPresetId(preset.id)}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="email-preview">
+                <div className="email-preview-label">Subject</div>
+                <div className="email-preview-subject">{activePreset.subject}</div>
+                <div className="email-preview-label">Draft Note</div>
+                <p className="email-preview-body">{activePreset.body}</p>
+              </div>
+
+              <div className="contact-btn-row">
+                <a href={mailtoHref} className="btn btn-primary" style={{ flex: 1 }}>
+                  <Mail size={16} />
+                  <span>Open Email Draft</span>
+                </a>
+                <button type="button" className="btn btn-secondary" onClick={handleCopyEmail}>
+                  <Copy size={15} />
+                  <span>{copied ? "Copied!" : "Copy Email"}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      {copied && (
+        <div className="toast-banner" role="status">
+          Copied {CONTACT_EMAIL}
+        </div>
+      )}
     </>
   );
 };

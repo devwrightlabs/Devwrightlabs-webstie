@@ -1,46 +1,56 @@
+export type ProductTrack = "flagship" | "services";
+
+export type ProductAccent = "teal" | "amber" | "coral" | "forest" | "ocean" | "slate";
+
 export interface Product {
   slug: string;
+  legacySlugs?: string[];
   name: string;
+  track: ProductTrack;
   shortTag: string;
   category: string;
   statusLabel: string;
-  liveUrl: string;
+  statusTone: "live" | "preview" | "open";
+  liveUrl?: string;
   ctaLabel: string;
-  screenshot: string;
-  screenshotAlt: string;
+  keyFact: string;
+  accent: ProductAccent;
+  iconKey: "server" | "credit-card" | "shopping-bag" | "briefcase" | "shield" | "globe";
   tagline: string;
   summary: string;
   liveNowNote: string;
-  repoName: string;
-  theme?: "cherri" | "default";
+  repoName?: string;
   highlights: string[];
   architecture: string[];
   positioningNote?: string;
 }
 
 export interface StudioLane {
+  num: string;
   id: string;
   badge: string;
   name: string;
-  subtitle: string;
   description: string;
   deliverables: string[];
   ctaText: string;
   ctaHref: string;
 }
 
-export interface FleetRole {
+export interface CraftPrinciple {
   num: string;
-  name: string;
-  shortRole: string;
-  description: string;
-  outputs: string[];
+  title: string;
+  body: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export interface ChangelogEntry {
   id: string;
   date: string;
-  category: "Infrastructure" | "Marketplaces" | "Intelligence & Shield" | "Studio";
+  category: "Flagship Apps" | "Payments & Commerce" | "Intelligence & Shield" | "Studio";
   product: string;
   productSlug?: string;
   title: string;
@@ -48,358 +58,359 @@ export interface ChangelogEntry {
   details: string[];
 }
 
+export const CONTACT_EMAIL = "devwrightlabs@gmail.com";
+
 export const PRODUCTS: Product[] = [
   {
     slug: "cherri-hosting",
     name: "Cherri Hosting",
-    shortTag: "Flagship · Hosting",
-    category: "Decentralized & Edge Hosting",
-    statusLabel: "Preview Demo Live",
+    track: "flagship",
+    shortTag: "Pi Flagship · Hosting",
+    category: "Managed Hosting & Developer Platform",
+    statusLabel: "Live Preview",
+    statusTone: "preview",
     liveUrl: "https://cherri-hosting-app.pages.dev",
     ctaLabel: "Open Cherri Hosting",
-    screenshot: "/screenshots/cherri-hosting.png",
-    screenshotAlt: "Cherri Hosting mobile app preview showing Deploy to the permanent web in teal on deep slate",
-    tagline: "Deploy to the permanent web — built like Vercel, paid in Pi.",
+    keyFact: "Edge + IPFS · One-click rollbacks",
+    accent: "teal",
+    iconKey: "server",
+    tagline: "Managed hosting & developer platform built for Pi apps.",
     summary:
-      "Flagship Pi-native hosting platform for static sites and Pi Browser apps, combining multi-tenant Cloudflare edge delivery, IPFS content-addressed storage, and .pi domain readiness.",
+      "Deploy static sites and Pi Browser apps with Cloudflare edge delivery, IPFS content-addressed storage, isolated databases, and instant rollbacks.",
     liveNowNote:
-      "The live URL runs an interactive preview demo (no real Pi charges) showcasing the static site deployment flow, pricing tiers, dashboard shell, and IPFS storage overview.",
+      "Interactive preview is live now on Cloudflare Pages so you can explore the deployment flow, pricing tiers, and developer dashboard.",
     repoName: "devwrightlabs/Cherri-hosting",
-    theme: "cherri",
     highlights: [
-      "Upload a static site and get a content-addressed IPFS URL with edge routing",
-      "Multi-tenant Cloudflare R2 immutable prefixes with isolated per-tenant D1 databases",
-      "Encrypted environment variables, deployment logs, build timelines, and one-click rollbacks",
-      "One-click template gallery, Pi App Studio export importer, and .pi domain readiness checks",
+      "Static site and Pi Browser app deployments with edge routing and IPFS pinning",
+      "Isolated per-tenant storage, environment variables, and full deployment timelines",
+      "One-click template gallery, App Studio export support, and instant rollbacks",
+      "Official Pi Auth sign-in only — zero passwords or third-party OAuth required",
     ],
     architecture: [
-      "Cloudflare Pages, R2 immutable asset prefixes, Edge-Router Worker, and isolated D1 databases",
-      "Pinata IPFS pinning fallback with DNSLink support for .pi and custom HTTPS domains",
-      "USD-anchored plan pricing with Pi conversion powered by Pi Gateway (PiPeg)",
-      "Teal (#0FB5AE) on deep slate (#0F1117) mobile-first interface built for Pi Browser",
+      "Cloudflare Pages + R2 immutable asset prefixes with isolated D1 databases",
+      "IPFS content-addressed storage readiness and .pi domain routing checks",
+      "Phone-native mobile interface designed for 375–430px Pi Browser screens",
+    ],
+  },
+  {
+    slug: "pegpay",
+    legacySlugs: ["pi-gateway"],
+    name: "PegPay",
+    track: "flagship",
+    shortTag: "Pi Flagship · Payments SaaS",
+    category: "Dollar-Pegged Pi Payment Rails",
+    statusLabel: "Live",
+    statusTone: "live",
+    liveUrl: "https://pi-gateway-app.pages.dev",
+    ctaLabel: "Open PegPay",
+    keyFact: "1% platform fee · Pro paid in Pi",
+    accent: "amber",
+    iconKey: "credit-card",
+    tagline: "Dollar-pegged Pi payment rails & offline-verified POS receipts.",
+    summary:
+      "A non-custodial SaaS developer tool that prices checkout in USD, locks the live median Pi exchange rate with a 2% quote buffer, and issues offline-verifiable POS receipts.",
+    liveNowNote:
+      "Live on Cloudflare Pages & Workers with D1 migrations, live Ed25519 receipt signing, POS terminal, checkout flow, and Pi Auth sign-in.",
+    repoName: "devwrightlabs/Pi-Gateway",
+    highlights: [
+      "Live median Pi price from Gate.io, OKX, and Bitget with single-use quote locks",
+      "Upfront 1% platform fee on completed payments and optional Pro plan billed in Pi",
+      "Offline-verified Ed25519 POS receipts for in-person retail and market checkout",
+      "HMAC-signed webhooks with replay protection and isolated per-merchant keys",
+    ],
+    architecture: [
+      "All money math computed in integer stroops — zero floating-point rounding drift",
+      "Cloudflare Workers, D1 conditional quote locking, and scheduled webhook delivery",
+      "Drop-in browser SDK (/sdk/v1/pipeg.js) with strict PiNet CSP headers",
+    ],
+    positioningNote:
+      "PegPay is a non-custodial SaaS developer tool. DevWright Labs is not a bank, exchange, or money transmitter, never holds customer funds, and never asks for wallet passphrases.",
+  },
+  {
+    slug: "bazaarnet",
+    legacySlugs: ["pi-bazaar"],
+    name: "BazaarNet",
+    track: "flagship",
+    shortTag: "Pi Flagship · Marketplace",
+    category: "Local & Global P2P Marketplace",
+    statusLabel: "Live",
+    statusTone: "live",
+    liveUrl: "https://pibazaar-j7v.pages.dev",
+    ctaLabel: "Open BazaarNet",
+    keyFact: "Local & Global P2P · Pi Native",
+    accent: "coral",
+    iconKey: "shopping-bag",
+    tagline: "Local & global peer-to-peer marketplace built for Pi commerce.",
+    summary:
+      "Buy and sell physical and digital goods directly with Pioneers using photo-first mobile discovery, category filters, seller profiles, and Pi-native checkout.",
+    liveNowNote:
+      "Live on Cloudflare Pages with mobile discovery, category browsing, and official Pi Auth sign-in.",
+    repoName: "devwrightlabs/PiBazaar",
+    highlights: [
+      "Photo-first listing feed designed for fast browsing on iPhone and Pi Browser",
+      "Physical goods, digital products, and local pickup or global shipping options",
+      "Seller storefront profiles, saved favorites, order tracking, and support center",
+      "Official Pi Auth sign-in with zero email, password, or third-party logins",
+    ],
+    architecture: [
+      "React + TypeScript mobile-first PWA deployed on Cloudflare Pages",
+      "Structured listing database with category filtering, search, and escrow workflows",
+      "Pi Browser SDK integration with strict PiNet framing and security headers",
     ],
   },
   {
     slug: "bazaarwork",
     name: "BazaarWork",
-    shortTag: "Freelance · Pi Network",
-    category: "Freelance Marketplace",
-    statusLabel: "Live Preview",
+    track: "flagship",
+    shortTag: "Pi Flagship · Freelance",
+    category: "Freelance Services Marketplace",
+    statusLabel: "Live",
+    statusTone: "live",
     liveUrl: "https://bazaarwork-app.pages.dev",
     ctaLabel: "Open BazaarWork",
-    screenshot: "/screenshots/bazaarwork.png",
-    screenshotAlt: "BazaarWork mobile preview showing Hire Top Talent, Pay in Pi with Find Talent and Start Selling actions",
-    tagline: "Hire top talent and get paid in Pi — with escrow-protected milestones.",
+    keyFact: "0% freelancer fee · 5% buyer fee",
+    accent: "forest",
+    iconKey: "briefcase",
+    tagline: "Hire builders & creatives in Pi — 0% freelancer commission.",
     summary:
-      "A Pi-native freelance marketplace connecting Pioneers with developers, designers, writers, and builders worldwide using escrow-protected Pi payments and USD-pegged gig packages.",
+      "Connect with developers, designers, writers, and specialists worldwide using escrow-protected milestones, transparent 5% buyer fees, and zero commission taken from freelancers.",
     liveNowNote:
-      "The live URL loads the BazaarWork marketplace interface with category browsing, talent discovery, seller onboarding, and escrow-protected Pi workflow previews.",
-    repoName: "devwrightlabs/bazaarwork",
-    theme: "default",
+      "Live on Cloudflare Pages & Workers with verified D1 schema, gig listings, project briefs, and itemized fee summaries.",
+    repoName: "devwrightlabs/BazaarWork",
     highlights: [
-      "Freelancer profiles, structured gig listings, search/category filters, and reviews",
-      "Escrow-protected Pi order workflow with structured dispute resolution and evidence timelines",
-      "0% seller commission with a transparent 5% buyer-side service fee and USD-pegged packages",
-      "Watermarked file delivery locker, monthly retainer packages, and optional listing boosts",
+      "0% freelancer commission — talent keeps 100% of their listed rate",
+      "Transparent 5% buyer fee shown upfront before checkout",
+      "Escrow-protected milestones, custom project briefs, and verified reviews",
+      "Mobile-first 393px iPhone UX with complete empty, loading, error, and success states",
     ],
     architecture: [
-      "React + strict TypeScript frontend deployed to Cloudflare Pages",
-      "Pi SDK authentication and PiPeg quote/checkout integration for 15-minute USD-to-Pi locks",
-      "Supabase Postgres backend with row-level security and platform fee ledger",
-      "Verified across mobile viewports (375px–430px) with phone-native navigation",
+      "Cloudflare Pages frontend backed by Workers API and D1 relational database",
+      "End-to-end automated unit and Playwright verification across mobile and desktop",
+      "Strict PiNet CSP headers and official Pi Auth sign-in flow",
     ],
-  },
-  {
-    slug: "pi-bazaar",
-    name: "Pi Bazaar",
-    shortTag: "Commerce · P2P",
-    category: "Peer-to-Peer Marketplace",
-    statusLabel: "Live Preview",
-    liveUrl: "https://pibazaar-j7v.pages.dev",
-    ctaLabel: "Open Pi Bazaar",
-    screenshot: "/screenshots/pi-bazaar.png",
-    screenshotAlt: "Pi Bazaar mobile preview showing P2P Bazaar Marketplace with Login with Pi and category filters",
-    tagline: "Buy and sell locally or globally with Pi — built for Pi Browser.",
-    summary:
-      "A peer-to-peer marketplace for physical goods, digital assets, and local services priced cleanly in Pi, featuring location-aware search, seller dashboards, and escrow order flows.",
-    liveNowNote:
-      "The live URL loads the Pi Bazaar mobile-first P2P marketplace with Pi login, global/local category filters (Physical Goods, Digital Assets, Services), search bar, and bottom tab navigation.",
-    repoName: "devwrightlabs/Pibazaar",
-    theme: "default",
-    highlights: [
-      "Physical goods, digital assets, and services catalog with category and radius filtering",
-      "Pi-native login and escrow-backed peer-to-peer checkout flows",
-      "Seller dashboard for creating listings, managing orders, messaging buyers, and tracking saved items",
-      "USD-anchored pricing support powered by Pi Gateway quote locks",
-    ],
-    architecture: [
-      "Mobile-first React + TypeScript interface built for Pi Browser viewports",
-      "Supabase Postgres with row-level security, Realtime updates, and Zustand state",
-      "OpenStreetMap / Leaflet location search for local discovery",
-      "Cloudflare Pages deployment with Pi SDK integration",
-    ],
-  },
-  {
-    slug: "pi-gateway",
-    name: "Pi Gateway (PiPeg)",
-    shortTag: "SaaS · Payment Rails",
-    category: "Developer Payment Infrastructure",
-    statusLabel: "Developer Portal Live",
-    liveUrl: "https://pi-gateway-app.pages.dev",
-    ctaLabel: "Open Pi Gateway Portal",
-    screenshot: "/screenshots/pi-gateway.png",
-    screenshotAlt: "Pi Gateway (PiPeg) Self-Serve Merchant Portal showing Create Merchant Account and API key generation",
-    tagline: "USD-pegged Pi payment rails and developer APIs for Pi apps and merchants.",
-    summary:
-      "A SaaS developer tool that gives merchants and Pi apps deterministic USD-to-Pi quotes, single-use quote locks, HMAC-signed webhooks, hosted checkout links, and self-serve API keys.",
-    liveNowNote:
-      "The live URL hosts the Pi Gateway (PiPeg) Self-Serve Merchant Portal where developers and merchants can create an account, sign in, and generate test/live API keys.",
-    repoName: "devwrightlabs/Pi-gatway",
-    theme: "default",
-    highlights: [
-      "Exact integer stroops money math (zero floating-point rounding drift)",
-      "Median multi-exchange Pi price feed (Gate.io, OKX, Bitget with CoinGecko fallback) and fail-closed safety",
-      "Atomic single-use quote locks, hosted checkout links, SVG QR codes, and public payment receipts",
-      "Test/Live API key isolation, copy-once key reveal, HMAC-signed webhooks, and embeddable JS SDK",
-    ],
-    architecture: [
-      "Strict TypeScript quote engine, payment state machine, and signed webhook delivery system",
-      "PostgreSQL / Cloudflare D1 conditional atomic quote updates and audit logging",
-      "Self-serve merchant portal with separate test and live environments",
-      "Zero card data storage — strictly a non-custodial SaaS developer API layer",
-    ],
-    positioningNote:
-      "Pi Gateway (PiPeg) is strictly a non-custodial SaaS developer tool and software API layer. DevWright Labs is not a bank, exchange, custodian, or money transmitter.",
   },
   {
     slug: "plu-lumina",
     name: "PLU-Lumina",
-    shortTag: "Intelligence · Shield",
-    category: "Non-Custodial On-Chain Intelligence",
-    statusLabel: "Early Preview Shell",
+    track: "flagship",
+    shortTag: "Pi Flagship · Intelligence & Shield",
+    category: "On-Chain Intelligence & Security",
+    statusLabel: "Live",
+    statusTone: "live",
     liveUrl: "https://plu-lumina-app.pages.dev",
-    ctaLabel: "Open PLU-Lumina Preview",
-    screenshot: "/screenshots/plu-lumina.png",
-    screenshotAlt: "PLU-Lumina early preview dashboard shell showing Connect Pi Wallet and non-custodial status overview",
-    tagline: "Non-custodial Pi On-Chain Intelligence & Shield for Pioneers and builders.",
+    ctaLabel: "Open PLU-Lumina",
+    keyFact: "Non-custodial · Shield + Contract Studio",
+    accent: "ocean",
+    iconKey: "shield",
+    tagline: "Non-custodial Pi on-chain intelligence, Lumina Shield & AI Contract Studio.",
     summary:
-      "Pivoted to a strictly non-custodial Pi On-Chain Intelligence & Shield companion: wallet and scam watchtower alerts, on-chain activity monitoring, and DEX/launchpad risk signals without ever touching user funds.",
+      "Inspect Pi on-chain activity, scan addresses and contracts for risk with Lumina Shield, and draft or audit smart contracts inside the unified AI Contract Studio.",
     liveNowNote:
-      "The live URL currently displays the early non-custodial dashboard preview shell awaiting Pi Wallet connection as the interface transitions to the full Intelligence & Shield suite.",
+      "Live on today's unified production build across Cloudflare Pages and Workers with Contract Studio and Lumina Shield.",
     repoName: "devwrightlabs/PLU-Lumina",
-    theme: "default",
     highlights: [
-      "Strictly non-custodial — users keep 100% control of their own wallets and keys at all times",
-      "Pi On-Chain Intelligence: real-time wallet activity visibility and transaction context",
-      "Scam & Phishing Watchtower: pre-interaction risk signals and suspicious-address screening",
-      "DEX & Launchpad Companion: transparent token/pool diagnostics with zero custody or yield promises",
+      "Lumina Shield real-time risk scanning for wallets, tokens, and contract interactions",
+      "AI Contract Studio for drafting, inspecting, and explaining smart-contract logic",
+      "100% non-custodial — never asks for seed phrases, private keys, or wallet custody",
+      "Unified mobile-first workspace built for Pi Browser and modern phones",
     ],
     architecture: [
-      "Client-side read-only telemetry and Pi-only App Studio authentication",
-      "Non-custodial architecture with zero deposits, zero pooling, and zero custody of user assets",
-      "Mobile-first dark interface optimized for Pi Browser viewports",
-      "Deployed on Cloudflare Pages for rapid iteration",
+      "Cloudflare Pages & Workers edge runtime with unified SPA routing",
+      "Clean adapter architecture for live on-chain data and verifiable sandbox fallbacks",
+      "Strict Content-Security-Policy and PiNet framing compliance",
     ],
     positioningNote:
-      "PLU-Lumina is strictly a non-custodial on-chain intelligence and security companion. It does not accept deposits, hold funds, offer staking yield, or operate as a bank, exchange, vault, or money transmitter.",
+      "PLU-Lumina is a non-custodial analytics, security, and developer studio tool — not a bank, exchange, or custodian.",
+  },
+  {
+    slug: "bahamian-smb",
+    name: "Bahamian SMB Web & Payments",
+    track: "services",
+    shortTag: "Studio Service · Nassau & Bahamas",
+    category: "Custom Local Business Software",
+    statusLabel: "Accepting Clients",
+    statusTone: "open",
+    ctaLabel: "Start a Project",
+    keyFact: "Websites · Booking · Local Payments",
+    accent: "slate",
+    iconKey: "globe",
+    tagline: "Custom websites, booking & payment integrations for Nassau & Bahamas businesses.",
+    summary:
+      "Fast, mobile-first websites, online appointment and tour booking, and local payment integrations engineered specifically for Bahamian hospitality, retail, and service businesses.",
+    liveNowNote:
+      "Currently onboarding Nassau and Family Island businesses directly through DevWright Labs.",
+    highlights: [
+      "Phone-first websites that load fast on mobile data and turn visitors into calls or bookings",
+      "Online appointment scheduling, restaurant menus, tour reservations, and inquiry forms",
+      "Clean integration with local and international payment processors (never handling raw card data)",
+      "Direct founder-led delivery from Nassau, Bahamas with transparent fixed-scope pricing",
+    ],
+    architecture: [
+      "Cloudflare global edge hosting for instant load times across the Bahamas and worldwide",
+      "Custom React / TypeScript frontends with SEO, Google Maps readiness, and analytics",
+      "Ongoing maintenance and rapid updates powered by our AI-assisted engineering studio",
+    ],
   },
 ];
+
+export function findProductBySlug(slug: string): Product | undefined {
+  return PRODUCTS.find((p) => p.slug === slug || p.legacySlugs?.includes(slug));
+}
 
 export const STUDIO_LANES: StudioLane[] = [
   {
-    id: "pi-network",
+    num: "01",
+    id: "pi-flagship",
     badge: "Flagship Lineup",
-    name: "Pi Network Products",
-    subtitle: "Hosting, marketplaces, developer payment rails & on-chain intelligence",
+    name: "Pi Network Applications",
     description:
-      "Pi Network is our flagship ecosystem. We build reusable infrastructure first — Cherri Hosting and Pi Gateway (PiPeg) — and ship focused Pi Browser consumer apps like BazaarWork, Pi Bazaar, and PLU-Lumina on top.",
+      "Our five flagship products — hosting, dollar-pegged payment rails, P2P commerce, freelance work, and on-chain security — engineered natively for Pi Browser and mobile.",
     deliverables: [
-      "Pi SDK authentication, integer-stroops payment flows, and Pi Browser mobile UX",
-      "Multi-tenant hosting, .pi domain readiness, and developer-friendly payment APIs",
-      "Non-custodial on-chain intelligence and scam-watchtower tooling",
+      "Official Pi Auth sign-in only (zero email/password bloat)",
+      "Strict PiNet CSP framing and integer-stroop payment math",
+      "5 live apps ready to open and test today",
     ],
-    ctaText: "Explore all 5 flagship products",
+    ctaText: "Explore all 5 apps",
     ctaHref: "/products",
   },
   {
-    id: "crypto-web3",
-    badge: "Chain-Agnostic",
-    name: "Crypto & Web3 Engineering",
-    subtitle: "Cross-chain tooling, compliance orchestration & post-hack incident help",
+    num: "02",
+    id: "web3-ai",
+    badge: "Custom Engineering",
+    name: "Crypto, Web3 & AI Software",
     description:
-      "Everything we architect on Pi is designed to stay chain-agnostic. We build Web3 developer tools, compliance and orchestration layers for licensed partners, and practical incident tracing and reporting for people affected by crypto hacks.",
+      "Beyond Pi Network, DevWright Labs builds full-stack SaaS platforms, developer APIs, non-custodial Web3 dashboards, and AI-powered workflow tools for founders and teams.",
     deliverables: [
-      "Non-custodial Web3 dashboards, wallet telemetry, and pre-transaction risk screening",
-      "Compliance and webhook orchestration layers built for licensed partner rails",
-      "Post-hack blockchain incident tracing and structured evidence reporting",
+      "End-to-end TypeScript, React, Cloudflare Workers & D1/Postgres stacks",
+      "Automated QA, mobile viewport verification, and clean handoff",
+      "Rapid AI-accelerated iteration without sacrificing visual craft",
     ],
-    ctaText: "Discuss a Web3 project",
+    ctaText: "Discuss a build",
     ctaHref: "/contact",
   },
   {
-    id: "software-ai",
-    badge: "All-Inclusive Studio",
-    name: "General Software & AI",
-    subtitle: "Production web apps, AI agent workflows & hosted-checkout business builds",
+    num: "03",
+    id: "bahamian-smb",
+    badge: "Nassau & Bahamas",
+    name: "Bahamian SMB Web & Payments",
     description:
-      "Beyond Web3, DevWright Labs builds full-stack TypeScript web applications, autonomous AI/MCP workflows, and clean websites with hosted-checkout payments (such as Kanoo and Fygaro) for small businesses.",
+      "Practical digital infrastructure for Bahamian businesses: modern mobile websites, online booking flows, and reliable payment integrations built right here in Nassau.",
     deliverables: [
-      "Strict TypeScript, React/Next.js, Node/Express, PostgreSQL, and Cloudflare edge builds",
-      "Custom MCP servers and AI agent automation pipelines",
-      "Small-business web and hosted-checkout payment builds (never storing card data)",
+      "Custom sites for restaurants, tours, clinics, and local retail",
+      "Mobile-first booking, WhatsApp/email inquiry routing, and local SEO",
+      "Clear upfront pricing with zero bloated agency retainers",
     ],
-    ctaText: "Start a software build",
+    ctaText: "Book a consultation",
     ctaHref: "/contact",
   },
 ];
 
-export const FLEET_ROLES: FleetRole[] = [
+export const CRAFT_PRINCIPLES: CraftPrinciple[] = [
   {
     num: "01",
-    name: "Idea Scout",
-    shortRole: "Find the real bottleneck",
-    description:
-      "Scans Pi ecosystem gaps, merchant friction, and Web3 user pain points to surface practical tools people actually need.",
-    outputs: ["Problem briefs", "Ecosystem gap maps", "User workflow targets"],
+    title: "Phone-native before desktop",
+    body: "Every screen is engineered first for 375–430px iPhone viewports — centered gutters, zero horizontal overflow, thumb-zone primary actions, and real visual depth.",
   },
   {
     num: "02",
-    name: "Idea Vetter",
-    shortRole: "Pressure-test scope & compliance",
-    description:
-      "Checks technical feasibility, non-custodial boundaries, and Pi Network developer rules before a single line of code is written.",
-    outputs: ["Scope specs", "Compliance guardrails", "Architecture sign-off"],
+    title: "Non-custodial & honest by design",
+    body: "We build software tools, never banks or exchanges. Our apps never ask for wallet passphrases, never hide fees, and never publish invented traction numbers.",
   },
   {
     num: "03",
-    name: "DevWright Builder",
-    shortRole: "Ship strict TypeScript code",
-    description:
-      "Implements frontend UI, APIs, database schemas, and automated tests in clean, reviewable feature branches.",
-    outputs: ["TypeScript/React apps", "SQL migrations", "Unit & integration tests"],
+    title: "Working end-to-end today",
+    body: "We do not ship hollow mockups. Every flagship product runs live on Cloudflare edge infrastructure with clean adapters ready for Mainnet scale.",
   },
   {
     num: "04",
-    name: "QA Tester",
-    shortRole: "Verify every viewport & flow",
-    description:
-      "Runs automated browser checks across 375px–1440px viewports, verifies zero console errors, and catches layout or flow regressions.",
-    outputs: ["Viewport audits", "Regression checks", "Release checklists"],
+    title: "AI-powered studio velocity",
+    body: "Founded in Nassau, Bahamas by Brenden Shawn Necy, our AI-assisted engineering workflow turns product specs into verified, tested releases continuously.",
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "What does DevWright Labs build?",
+    answer:
+      "DevWright Labs is an all-inclusive AI-powered software studio based in Nassau, Bahamas. Pi Network is our flagship product lineup — Cherri Hosting, PegPay, BazaarNet, BazaarWork, and PLU-Lumina — and we also build custom Crypto/Web3 software, AI tools, and Bahamian SMB Web & Payments solutions.",
   },
   {
-    num: "05",
-    name: "Marketing",
-    shortRole: "Explain it plainly",
-    description:
-      "Writes accurate, hype-free product pages, launch kits, and changelogs grounded strictly in what is actually built and live.",
-    outputs: ["Product positioning", "Website copy", "Launch documentation"],
+    question: "Is DevWright Labs a bank, exchange, or money transmitter?",
+    answer:
+      "No. DevWright Labs builds software and SaaS developer tools. Products like PegPay and PLU-Lumina are strictly non-custodial: we never hold user funds, never process raw card data, and never ask for wallet seed phrases or passphrases.",
   },
   {
-    num: "06",
-    name: "Legal & Compliance",
-    shortRole: "Hold the SaaS boundary",
-    description:
-      "Keeps terms, privacy, refund policies, and product claims strictly aligned with our non-custodial SaaS software studio positioning.",
-    outputs: ["Terms & privacy reviews", "Non-custodial disclosures", "Risk checks"],
+    question: "How does sign-in work across your Pi Network apps?",
+    answer:
+      "Every DevWright Labs Pi app uses official Pi Auth only — no Gmail, no Google OAuth, and no email/password sign-in. Open any flagship link inside Pi Browser to sign in seamlessly with your Pi account.",
   },
   {
-    num: "07",
-    name: "Video & Demos",
-    shortRole: "Show the live workflow",
-    description:
-      "Produces concise product walkthroughs and mobile demos so Pioneers and founders can see how each app works in seconds.",
-    outputs: ["Short-form walkthroughs", "Feature demos", "Visual previews"],
+    question: "What is your refund standard?",
+    answer:
+      "Our studio standard is a clear 7-day refund window on a customer's first paid plan, alongside transparent upfront fee disclosures on every checkout screen. See our Refunds page for full details.",
+  },
+  {
+    question: "How can I hire DevWright Labs for a website or custom software project?",
+    answer:
+      "Email devwrightlabs@gmail.com or use the project inquiry builder on our Contact page. Tell us what you are building — whether a Bahamian SMB website, a Pi/Web3 product, or an AI tool — and we will reply directly with scope and next steps.",
   },
 ];
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
-    id: "all-five-pages-dev-live",
-    date: "December 2026",
+    id: "2026-12-21-brand-lineup",
+    date: "Dec 21, 2026",
     category: "Studio",
-    product: "DevWright Labs Suite",
-    title: "All five flagship Pi Network apps live on Cloudflare Pages",
+    product: "DevWright Labs",
+    title: "Unified display names, live production links & studio site redesign",
     summary:
-      "Every flagship product now has a public Cloudflare Pages URL returning HTTP 200, with mobile viewport previews verified across iPhone screen sizes.",
+      "Standardized display names across the flagship lineup — PegPay and BazaarNet alongside Cherri Hosting, BazaarWork, and PLU-Lumina — and launched the redesigned warm editorial studio site.",
     details: [
-      "Cherri Hosting preview demo live at cherri-hosting-app.pages.dev",
-      "BazaarWork migrated cleanly to bazaarwork-app.pages.dev",
-      "Pi Bazaar live at pibazaar-j7v.pages.dev, Pi Gateway portal at pi-gateway-app.pages.dev, and PLU-Lumina preview shell at plu-lumina-app.pages.dev",
+      "Updated all product cards and routes to official Dec 21 display names while preserving legacy URLs",
+      "Added Bahamian SMB Web & Payments as a dedicated studio service lane",
+      "Replaced legacy purple styling with a warm alabaster, deep reef teal, and brushed gold palette",
     ],
   },
   {
-    id: "plu-lumina-pivot",
-    date: "December 2026",
+    id: "2026-12-21-pegpay-prod",
+    date: "Dec 21, 2026",
+    category: "Payments & Commerce",
+    product: "PegPay",
+    productSlug: "pegpay",
+    title: "PegPay live on Cloudflare Pages & Workers with offline-verified POS",
+    summary:
+      "Deployed PegPay with D1 migrations, live Ed25519 receipt signing, 5-minute webhook cron delivery, and Pi Auth sign-in.",
+    details: [
+      "Verified /, /pos, /checkout, /refund, /terms, /privacy, and /sdk/v1/pipeg.js live",
+      "Enforced integer-stroop math, 2% volatility quote buffer, and strict PiNet CSP headers",
+    ],
+  },
+  {
+    id: "2026-12-21-bazaarwork-prod",
+    date: "Dec 21, 2026",
+    category: "Flagship Apps",
+    product: "BazaarWork",
+    productSlug: "bazaarwork",
+    title: "BazaarWork production deploy with 18 D1 migrations & full E2E pass",
+    summary:
+      "Shipped updated BazaarWork build with 0% freelancer commission, itemized 5% buyer fee, and 393px mobile polish.",
+    details: [
+      "Passed 18/18 unit tests and 204/204 Playwright E2E checks before deploy",
+      "Verified live /api/health, /api/gigs, /api/briefs, and PiNet CSP headers",
+    ],
+  },
+  {
+    id: "2026-12-21-plu-lumina-unified",
+    date: "Dec 21, 2026",
     category: "Intelligence & Shield",
     product: "PLU-Lumina",
     productSlug: "plu-lumina",
-    title: "PLU-Lumina pivoted to Non-Custodial Pi On-Chain Intelligence & Shield",
+    title: "PLU-Lumina unified build with Contract Studio & Lumina Shield",
     summary:
-      "Refocused PLU-Lumina away from staking/vault language into a strictly non-custodial on-chain intelligence, DEX/launchpad companion, and wallet scam watchtower.",
+      "Consolidated on-chain intelligence, Lumina Shield scanning, and AI Contract Studio into one live production deployment.",
     details: [
-      "Removed custodial, staking, and yield framing across studio documentation and web copy",
-      "Scoped four non-custodial Intelligence & Shield capabilities for Pioneers",
-      "Preserved read-only Pi Wallet connection flow in the live preview shell",
-    ],
-  },
-  {
-    id: "cherri-multi-tenant-edge",
-    date: "December 2026",
-    category: "Infrastructure",
-    product: "Cherri Hosting",
-    productSlug: "cherri-hosting",
-    title: "Cherri Hosting multi-tenant R2/D1 architecture & teal-on-slate UI",
-    summary:
-      "Built out the flagship Pi-native hosting architecture with Cloudflare R2 immutable prefixes, isolated per-tenant D1 databases, encrypted secrets, and IPFS fallback.",
-    details: [
-      "Established Cherri’s signature teal (#0FB5AE) on deep slate (#0F1117) mobile UI",
-      "Added deployment logs, build timelines, one-click rollbacks, and template gallery modules",
-      "Included Pi App Studio export importer and .pi domain readiness checks",
-    ],
-  },
-  {
-    id: "pi-gateway-core-rails",
-    date: "December 2026",
-    category: "Infrastructure",
-    product: "Pi Gateway (PiPeg)",
-    productSlug: "pi-gateway",
-    title: "Pi Gateway (PiPeg) deterministic quote engine & self-serve merchant portal",
-    summary:
-      "Shipped the TypeScript integer-stroops quote engine, atomic single-use quote locks, HMAC-signed webhook delivery, and live self-serve developer portal.",
-    details: [
-      "Median multi-exchange Pi price feed (Gate.io, OKX, Bitget with CoinGecko fallback) and fail-closed safety",
-      "Separate test and live API key environments with copy-once secret reveal",
-      "Strictly positioned as a non-custodial SaaS developer tool with zero card data storage",
-    ],
-  },
-  {
-    id: "bazaarwork-marketplace-suite",
-    date: "December 2026",
-    category: "Marketplaces",
-    product: "BazaarWork",
-    productSlug: "bazaarwork",
-    title: "BazaarWork freelance marketplace, escrow orders & seller tools",
-    summary:
-      "Completed core freelance marketplace workflows including gig listings, escrow-protected Pi orders, dispute evidence timelines, and USD-pegged packages.",
-    details: [
-      "0% seller commission paired with a clear 5% buyer-side service fee structure",
-      "Added watermarked delivery locker, recurring retainer packages, and seller ad placements",
-      "Verified mobile responsiveness across 375px, 390px, and 430px viewports",
-    ],
-  },
-  {
-    id: "pi-bazaar-p2p",
-    date: "December 2026",
-    category: "Marketplaces",
-    product: "Pi Bazaar",
-    productSlug: "pi-bazaar",
-    title: "Pi Bazaar P2P marketplace with Pi login & location discovery",
-    summary:
-      "Built the peer-to-peer marketplace for physical goods, digital assets, and local services with Pi SDK sign-in, category filters, and seller dashboard.",
-    details: [
-      "Added global and radius-based search filters for Pioneer buyers and sellers",
-      "Wired Supabase Postgres backend with row-level security and Zustand state management",
-      "Integrated PiPeg USD-to-Pi pricing support for listing consistency",
+      "Live on both Cloudflare Pages and Workers with unified routing",
+      "100% non-custodial architecture with zero seed-phrase prompts",
     ],
   },
 ];

@@ -1,64 +1,81 @@
-import React from "react";
-import { Mail } from "lucide-react";
-
-const INQUIRIES = [
-  {
-    title: "Pi Network & Web3 Builders",
-    desc: "Integrating Pi Gateway (PiPeg), deploying on Cherri Hosting, or collaborating on Pi Browser apps.",
-    subject: "Pi & Web3 Builder Inquiry",
-  },
-  {
-    title: "Custom Software, AI & Business Builds",
-    desc: "Full-stack TypeScript web apps, AI agent / MCP automation, or hosted-checkout sites for small businesses.",
-    subject: "Software & AI Project Inquiry",
-  },
-  {
-    title: "Post-Hack Incident Tracing",
-    desc: "Structured blockchain tracing and documentation support after a crypto wallet compromise or hack.",
-    subject: "Blockchain Incident Tracing Request",
-  },
-];
+import React, { useState } from "react";
+import { Copy, Mail, MapPin } from "lucide-react";
+import { CONTACT_EMAIL } from "../data/siteData";
 
 export const ContactPage: React.FC = () => {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
+    }
+  };
+
   return (
     <>
-      <section className="hero-section">
+      <section className="page-hero">
         <div className="shell">
-          <p className="kicker">Contact DevWright Labs</p>
-          <h1 className="page-title">Start a conversation.</h1>
-          <p className="lede">
-            Based in Nassau, Bahamas (UTC-5). Email us directly with what you are building and what
-            you need shipped.
+          <p className="kicker">Contact</p>
+          <h1 className="page-title">Talk directly with DevWright Labs.</h1>
+          <p className="page-lede">
+            Based in Nassau, Bahamas — building Pi Network flagship apps, custom Web3/AI software,
+            and Bahamian SMB websites &amp; payment integrations.
           </p>
-          <div className="btn-row">
-            <a href="mailto:devwrightlabs@gmail.com" className="btn btn-primary">
-              <Mail size={16} aria-hidden="true" />
-              <span>devwrightlabs@gmail.com</span>
-            </a>
+        </div>
+      </section>
+
+      <section className="section-band">
+        <div className="shell detail-grid">
+          <div className="info-card">
+            <h2>Direct Email</h2>
+            <p style={{ color: "var(--ink-secondary)", marginBottom: 18 }}>
+              Send your project brief, partnership inquiry, or product support question directly to
+              our studio inbox.
+            </p>
+            <div className="contact-btn-row">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-primary">
+                <Mail size={16} />
+                <span>{CONTACT_EMAIL}</span>
+              </a>
+              <button type="button" className="btn btn-secondary" onClick={copy}>
+                <Copy size={15} />
+                <span>{copied ? "Copied!" : "Copy"}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="info-card">
+            <h2>Studio Base</h2>
+            <p
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                fontWeight: 600,
+                color: "var(--ink)",
+                marginBottom: 10,
+              }}
+            >
+              <MapPin size={17} style={{ color: "var(--teal)" }} />
+              Nassau, New Providence, The Bahamas
+            </p>
+            <p style={{ color: "var(--ink-secondary)", margin: 0 }}>
+              Serving Pioneers and founders globally, plus hands-on web, booking, and payment
+              engineering for Bahamian businesses.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="section-block">
-        <div className="shell">
-          <div className="products-grid">
-            {INQUIRIES.map((inq) => (
-              <article key={inq.title} className="info-card" style={{ display: "flex", flexDirection: "column" }}>
-                <h2 style={{ fontSize: "1.35rem" }}>{inq.title}</h2>
-                <p style={{ color: "var(--slate)", margin: "0.5rem 0 1.25rem", flex: 1 }}>
-                  {inq.desc}
-                </p>
-                <a
-                  href={`mailto:devwrightlabs@gmail.com?subject=${encodeURIComponent(inq.subject)}`}
-                  className="btn btn-secondary"
-                >
-                  Email about this
-                </a>
-              </article>
-            ))}
-          </div>
+      {copied && (
+        <div className="toast-banner" role="status">
+          Copied {CONTACT_EMAIL}
         </div>
-      </section>
+      )}
     </>
   );
 };

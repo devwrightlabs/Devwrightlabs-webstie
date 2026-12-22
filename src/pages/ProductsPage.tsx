@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { PRODUCTS } from "../data/siteData";
 import { ProductCard } from "../components/ProductCard";
 
@@ -7,24 +7,58 @@ interface ProductsPageProps {
 }
 
 export const ProductsPage: React.FC<ProductsPageProps> = ({ navigate }) => {
+  const [filter, setFilter] = useState<"all" | "flagship" | "services">("all");
+  const visible = filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.track === filter);
+
   return (
     <>
-      <section className="hero-section">
+      <section className="page-hero">
         <div className="shell">
-          <p className="kicker">Product Directory · 5 Live URLs</p>
-          <h1 className="page-title">The DevWright Labs product lineup.</h1>
-          <p className="lede">
-            Infrastructure first, consumer apps on top. Every product below is deployed on
-            Cloudflare Pages with a dedicated product page detailing what is live today and how it
-            is built.
+          <p className="kicker">Product &amp; Service Directory</p>
+          <h1 className="page-title">The DevWright Labs lineup.</h1>
+          <p className="page-lede">
+            Five Pi Network flagship apps live on Cloudflare edge infrastructure, plus custom
+            Bahamian SMB Web &amp; Payments engineering.
           </p>
+
+          <div style={{ marginTop: 24 }}>
+            <div className="filter-bar" role="tablist" aria-label="Filter products">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === "all"}
+                className={`filter-pill ${filter === "all" ? "is-active" : ""}`}
+                onClick={() => setFilter("all")}
+              >
+                All ({PRODUCTS.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === "flagship"}
+                className={`filter-pill ${filter === "flagship" ? "is-active" : ""}`}
+                onClick={() => setFilter("flagship")}
+              >
+                Pi Flagship (5)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === "services"}
+                className={`filter-pill ${filter === "services" ? "is-active" : ""}`}
+                onClick={() => setFilter("services")}
+              >
+                Studio Services (1)
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section-block">
+      <section className="section-band">
         <div className="shell">
           <div className="products-grid">
-            {PRODUCTS.map((product) => (
+            {visible.map((product) => (
               <ProductCard key={product.slug} product={product} navigate={navigate} />
             ))}
           </div>

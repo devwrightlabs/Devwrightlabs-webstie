@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { PRODUCTS } from "../data/siteData";
+import { Menu, X, ArrowUpRight, Mail } from "lucide-react";
+import { CONTACT_EMAIL, PRODUCTS } from "../data/siteData";
 
 interface LayoutProps {
   currentPath: string;
@@ -11,16 +11,24 @@ interface LayoutProps {
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
-  { label: "Changelog", href: "/changelog" },
   { label: "About", href: "/about" },
+  { label: "Changelog", href: "/changelog" },
   { label: "Contact", href: "/contact" },
 ];
+
+export const BrandMark: React.FC = () => (
+  <svg className="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <rect width="64" height="64" rx="16" fill="#0D6E6E" />
+    <rect x="4" y="4" width="56" height="56" rx="12" stroke="#D99126" strokeOpacity="0.45" strokeWidth="1.5" />
+    <path d="M32 14L48 32L32 50L16 32L32 14Z" stroke="#FAF8F4" strokeWidth="3.2" strokeLinejoin="round" />
+    <path d="M32 23L40 32L32 41L24 32L32 23Z" fill="#D99126" />
+  </svg>
+);
 
 export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     setMenuOpen(false);
     navigate(href);
@@ -32,22 +40,18 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
   };
 
   return (
-    <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-
+    <div className="app-frame">
       <header className="site-header">
         <div className="shell header-inner">
           <a
             href="/"
             className="brand-link"
             onClick={(e) => handleNav(e, "/")}
-            aria-label="DevWright Labs Home"
+            aria-label="DevWright Labs home"
           >
-            <img src="/favicon.svg" alt="" className="brand-mark" width={32} height={32} />
-            <span>
-              DevWright <span className="brand-accent">Labs</span>
+            <BrandMark />
+            <span className="brand-text">
+              DevWright <span>Labs</span>
             </span>
           </a>
 
@@ -64,57 +68,83 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
             ))}
           </nav>
 
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-            <span>{menuOpen ? "Close" : "Menu"}</span>
-          </button>
+          <div className="header-actions">
+            <a
+              href="/contact"
+              className="btn btn-primary btn-sm header-cta"
+              onClick={(e) => handleNav(e, "/contact")}
+            >
+              Start a Project
+            </a>
+
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+              <span>{menuOpen ? "Close" : "Menu"}</span>
+            </button>
+          </div>
         </div>
 
         {menuOpen && (
-          <nav id="mobile-nav-drawer" className="mobile-drawer" aria-label="Mobile navigation">
-            <div className="shell mobile-drawer-links">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`nav-link ${isActive(item.href) ? "is-active" : ""}`}
-                  onClick={(e) => handleNav(e, item.href)}
-                >
-                  {item.label}
-                </a>
-              ))}
+          <div className="mobile-drawer">
+            <div className="shell">
+              <nav className="mobile-nav-list" aria-label="Mobile navigation">
+                {NAV_ITEMS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={`mobile-nav-link ${isActive(item.href) ? "is-active" : ""}`}
+                    onClick={(e) => handleNav(e, item.href)}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight size={16} />
+                  </a>
+                ))}
+              </nav>
             </div>
-          </nav>
+          </div>
         )}
       </header>
 
-      <main id="main">{children}</main>
+      <main className="app-main">{children}</main>
 
       <footer className="site-footer">
         <div className="shell">
           <div className="footer-grid">
             <div>
               <a href="/" className="brand-link" onClick={(e) => handleNav(e, "/")}>
-                <img src="/favicon.svg" alt="" className="brand-mark" width={32} height={32} />
-                <span>
-                  DevWright <span className="brand-accent">Labs</span>
+                <BrandMark />
+                <span className="brand-text">
+                  DevWright <span>Labs</span>
                 </span>
               </a>
-              <p className="lede" style={{ fontSize: "0.9375rem", marginTop: "0.75rem" }}>
-                An AI-powered software engineering studio based in Nassau, Bahamas (IBC). Building
-                Pi Network flagship infrastructure and consumer apps, plus Crypto/Web3 and general
-                software &amp; AI projects.
+              <p className="section-sub" style={{ marginTop: 12, fontSize: 14 }}>
+                AI-powered software studio in Nassau, Bahamas. Flagship Pi Network apps, Crypto/Web3 &amp; AI engineering, and Bahamian SMB Web &amp; Payments.
               </p>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  marginTop: 14,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: "var(--teal)",
+                }}
+              >
+                <Mail size={15} />
+                {CONTACT_EMAIL}
+              </a>
             </div>
 
             <div>
-              <h3 className="footer-heading">Flagship Products</h3>
+              <p className="footer-col-title">Products &amp; Services</p>
               <ul className="footer-links">
                 {PRODUCTS.map((p) => (
                   <li key={p.slug}>
@@ -130,62 +160,33 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
             </div>
 
             <div>
-              <h3 className="footer-heading">Studio</h3>
+              <p className="footer-col-title">Studio</p>
               <ul className="footer-links">
-                <li>
-                  <a href="/products" onClick={(e) => handleNav(e, "/products")}>
-                    All Products
-                  </a>
-                </li>
-                <li>
-                  <a href="/changelog" onClick={(e) => handleNav(e, "/changelog")}>
-                    Changelog &amp; Build Log
-                  </a>
-                </li>
-                <li>
-                  <a href="/about" onClick={(e) => handleNav(e, "/about")}>
-                    About the Studio
-                  </a>
-                </li>
-                <li>
-                  <a href="/contact" onClick={(e) => handleNav(e, "/contact")}>
-                    Contact
-                  </a>
-                </li>
+                <li><a href="/products" onClick={(e) => handleNav(e, "/products")}>All Work</a></li>
+                <li><a href="/about" onClick={(e) => handleNav(e, "/about")}>About &amp; Craft</a></li>
+                <li><a href="/changelog" onClick={(e) => handleNav(e, "/changelog")}>Changelog</a></li>
+                <li><a href="/contact" onClick={(e) => handleNav(e, "/contact")}>Contact</a></li>
               </ul>
             </div>
 
             <div>
-              <h3 className="footer-heading">Legal</h3>
+              <p className="footer-col-title">Legal</p>
               <ul className="footer-links">
-                <li>
-                  <a href="/terms" onClick={(e) => handleNav(e, "/terms")}>
-                    Terms of Service
-                  </a>
-                </li>
-                <li>
-                  <a href="/privacy" onClick={(e) => handleNav(e, "/privacy")}>
-                    Privacy Policy
-                  </a>
-                </li>
-                <li>
-                  <a href="/refunds" onClick={(e) => handleNav(e, "/refunds")}>
-                    Refund Policy
-                  </a>
-                </li>
-                <li>
-                  <a href="/sitemap.xml">Sitemap (XML)</a>
-                </li>
+                <li><a href="/terms" onClick={(e) => handleNav(e, "/terms")}>Terms of Service</a></li>
+                <li><a href="/privacy" onClick={(e) => handleNav(e, "/privacy")}>Privacy Policy</a></li>
+                <li><a href="/refunds" onClick={(e) => handleNav(e, "/refunds")}>Refund Policy</a></li>
               </ul>
             </div>
           </div>
 
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} DevWright Labs IBC · Nassau, Bahamas.</span>
-            <span>SaaS software studio — not a bank, exchange, custodian, or money transmitter.</span>
+            <span>© 2026 DevWright Labs · Nassau, Bahamas.</span>
+            <span>
+              Software &amp; SaaS developer tools only — not a bank, exchange, or money transmitter.
+            </span>
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 };

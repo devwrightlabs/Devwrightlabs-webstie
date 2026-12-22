@@ -1,6 +1,35 @@
 import React from "react";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  CreditCard,
+  Globe,
+  Server,
+  Shield,
+  ShoppingBag,
+} from "lucide-react";
 import type { Product } from "../data/siteData";
+
+export const ProductIcon: React.FC<{
+  iconKey: Product["iconKey"];
+  size?: number;
+}> = ({ iconKey, size = 20 }) => {
+  switch (iconKey) {
+    case "server":
+      return <Server size={size} />;
+    case "credit-card":
+      return <CreditCard size={size} />;
+    case "shopping-bag":
+      return <ShoppingBag size={size} />;
+    case "briefcase":
+      return <Briefcase size={size} />;
+    case "shield":
+      return <Shield size={size} />;
+    case "globe":
+    default:
+      return <Globe size={size} />;
+  }
+};
 
 interface ProductCardProps {
   product: Product;
@@ -8,59 +37,68 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, navigate }) => {
-  const isCherri = product.theme === "cherri";
-
-  const handleDetailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    navigate(`/products/${product.slug}`);
-  };
+  const statusClass =
+    product.statusTone === "live"
+      ? "status-live"
+      : product.statusTone === "preview"
+        ? "status-preview"
+        : "status-open";
 
   return (
-    <article className={`product-card ${isCherri ? "product-card--cherri" : ""}`}>
-      <div className="product-card-media">
-        <div className="phone-frame">
-          <img
-            src={product.screenshot}
-            alt={product.screenshotAlt}
-            loading="eager"
-            width={390}
-            height={844}
-          />
+    <article className="product-card">
+      <div className="product-card-top">
+        <div className={`icon-badge accent-${product.accent}`} aria-hidden="true">
+          <ProductIcon iconKey={product.iconKey} size={21} />
         </div>
+        <span className={`status-pill ${statusClass}`}>
+          <span className="live-dot" aria-hidden="true" />
+          {product.statusLabel}
+        </span>
       </div>
 
-      <div className="product-card-body">
-        <div className="product-meta-row">
-          <span className="product-tag">{product.shortTag}</span>
-          <span className="status-pill">
-            <span className="status-dot" aria-hidden="true" />
-            {product.statusLabel}
-          </span>
-        </div>
+      <div>
+        <div className="product-tag">{product.shortTag}</div>
+        <h3 className="product-name">{product.name}</h3>
+      </div>
 
-        <h3 className="product-card-title">{product.name}</h3>
-        <p className="product-card-summary">{product.summary}</p>
+      <p className="product-summary">{product.summary}</p>
 
-        <div className="product-card-actions">
+      <div className="product-fact">{product.keyFact}</div>
+
+      <div className="product-actions">
+        {product.liveUrl ? (
           <a
             href={product.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`btn ${isCherri ? "btn-cherri" : "btn-primary"}`}
+            className="btn btn-primary btn-sm"
           >
-            <span>{product.ctaLabel}</span>
-            <ExternalLink size={16} aria-hidden="true" />
+            <span>Launch App</span>
+            <ArrowUpRight size={15} />
           </a>
+        ) : (
           <a
-            href={`/products/${product.slug}`}
-            onClick={handleDetailClick}
-            className={`btn ${isCherri ? "btn-cherri-ghost" : "btn-secondary"}`}
+            href="/contact"
+            className="btn btn-primary btn-sm"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/contact");
+            }}
           >
-            <span>Product details</span>
-            <ArrowRight size={16} aria-hidden="true" />
+            <span>Inquire</span>
+            <ArrowUpRight size={15} />
           </a>
-        </div>
+        )}
+        <a
+          href={`/products/${product.slug}`}
+          className="btn btn-quiet btn-sm"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate(`/products/${product.slug}`);
+          }}
+        >
+          Details
+        </a>
       </div>
     </article>
   );
