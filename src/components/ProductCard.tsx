@@ -59,7 +59,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, navigate }) =
           <img
             src={product.screenshot}
             alt={product.name + " mobile interface screenshot"}
-            decoding="async"
+            loading="eager"
+            decoding="sync"
+            width={390}
+            height={844}
             className="product-shot-img"
           />
         </a>

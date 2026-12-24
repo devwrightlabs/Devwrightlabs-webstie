@@ -34,7 +34,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ kind, navigate }) => {
               <p>{PI_NON_AFFILIATION_NOTICE}</p>
               <h2>2. Non-Custodial Tools</h2>
               <p>
-                Our Pi ecosystem applications are strictly non-custodial. We never take custody of customer wallets or deposits, never guarantee fiat conversion, and will never ask for your wallet passphrase or seed phrase.
+                Tools like PegPay and PLU-Lumina are strictly non-custodial (we never hold user wallets, deposits, or merchant funds). Any marketplace or milestone escrow features on BazaarNet or BazaarWork are governed by their product-specific terms and applicable regulatory review. We never guarantee fiat conversion and never ask for your wallet passphrase or seed phrase.
               </p>
               <h2>3. Acceptable Use</h2>
               <p>
