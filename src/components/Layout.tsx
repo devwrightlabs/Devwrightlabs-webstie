@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Menu, X, ArrowUpRight, Mail } from "lucide-react";
-import { CONTACT_EMAIL, PRODUCTS } from "../data/siteData";
+import { CONTACT_EMAIL, PI_NON_AFFILIATION_NOTICE, PRODUCTS } from "../data/siteData";
 
 interface LayoutProps {
   currentPath: string;
@@ -18,15 +18,16 @@ const NAV_ITEMS = [
 
 export const BrandMark: React.FC = () => (
   <svg className="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <rect width="64" height="64" rx="16" fill="#0D6E6E" />
-    <rect x="4" y="4" width="56" height="56" rx="12" stroke="#D99126" strokeOpacity="0.45" strokeWidth="1.5" />
-    <path d="M32 14L48 32L32 50L16 32L32 14Z" stroke="#FAF8F4" strokeWidth="3.2" strokeLinejoin="round" />
-    <path d="M32 23L40 32L32 41L24 32L32 23Z" fill="#D99126" />
+    <rect width="64" height="64" rx="16" fill="#5B21B6" />
+    <rect x="4" y="4" width="56" height="56" rx="12" stroke="#F59E0B" strokeOpacity="0.55" strokeWidth="1.5" />
+    <path d="M32 14L48 32L32 50L16 32L32 14Z" stroke="#FAF9F6" strokeWidth="3.2" strokeLinejoin="round" />
+    <path d="M32 23L40 32L32 41L24 32L32 23Z" fill="#F59E0B" />
   </svg>
 );
 
 export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const supportProducts = PRODUCTS.filter((p) => p.supportUrl);
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -43,16 +44,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
     <div className="app-frame">
       <header className="site-header">
         <div className="shell header-inner">
-          <a
-            href="/"
-            className="brand-link"
-            onClick={(e) => handleNav(e, "/")}
-            aria-label="DevWright Labs home"
-          >
+          <a href="/" className="brand-link" onClick={(e) => handleNav(e, "/")} aria-label="DevWright Labs home">
             <BrandMark />
-            <span className="brand-text">
-              DevWright <span>Labs</span>
-            </span>
+            <span className="brand-text">DevWright <span>Labs</span></span>
           </a>
 
           <nav className="desktop-nav" aria-label="Primary navigation">
@@ -60,7 +54,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
               <a
                 key={item.href}
                 href={item.href}
-                className={`nav-link ${isActive(item.href) ? "is-active" : ""}`}
+                className={"nav-link " + (isActive(item.href) ? "is-active" : "")}
                 onClick={(e) => handleNav(e, item.href)}
               >
                 {item.label}
@@ -69,14 +63,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
           </nav>
 
           <div className="header-actions">
-            <a
-              href="/contact"
-              className="btn btn-primary btn-sm header-cta"
-              onClick={(e) => handleNav(e, "/contact")}
-            >
+            <a href="/contact" className="btn btn-primary btn-sm header-cta" onClick={(e) => handleNav(e, "/contact")}>
               Start a Project
             </a>
-
             <button
               type="button"
               className="menu-toggle"
@@ -98,7 +87,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
                   <a
                     key={item.href}
                     href={item.href}
-                    className={`mobile-nav-link ${isActive(item.href) ? "is-active" : ""}`}
+                    className={"mobile-nav-link " + (isActive(item.href) ? "is-active" : "")}
                     onClick={(e) => handleNav(e, item.href)}
                   >
                     <span>{item.label}</span>
@@ -119,27 +108,14 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
             <div>
               <a href="/" className="brand-link" onClick={(e) => handleNav(e, "/")}>
                 <BrandMark />
-                <span className="brand-text">
-                  DevWright <span>Labs</span>
-                </span>
+                <span className="brand-text">DevWright <span>Labs</span></span>
               </a>
               <p className="section-sub" style={{ marginTop: 12, fontSize: 14 }}>
-                AI-powered software studio in Nassau, Bahamas. Flagship Pi Network apps, Crypto/Web3 &amp; AI engineering, and Bahamian SMB Web &amp; Payments.
+                All-inclusive AI-powered software studio in Nassau, Bahamas. Real-world Pi ecosystem utility, Crypto/Web3 &amp; AI builds, and Bahamian SMB Web &amp; Payments.
               </p>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  marginTop: 14,
-                  fontSize: 14,
-                  fontWeight: 600,
-                  color: "var(--teal)",
-                }}
-              >
+              <a href={"mailto:" + CONTACT_EMAIL} className="footer-email-link">
                 <Mail size={15} />
-                {CONTACT_EMAIL}
+                <span>{CONTACT_EMAIL}</span>
               </a>
             </div>
 
@@ -148,30 +124,30 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
               <ul className="footer-links">
                 {PRODUCTS.map((p) => (
                   <li key={p.slug}>
-                    <a
-                      href={`/products/${p.slug}`}
-                      onClick={(e) => handleNav(e, `/products/${p.slug}`)}
-                    >
-                      {p.name}
-                    </a>
+                    <a href={"/products/" + p.slug} onClick={(e) => handleNav(e, "/products/" + p.slug)}>{p.name}</a>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <p className="footer-col-title">Studio</p>
+              <p className="footer-col-title">Support Hubs</p>
+              <ul className="footer-links">
+                {supportProducts.map((p) => (
+                  <li key={p.slug}>
+                    <a href={p.supportUrl} target="_blank" rel="noopener noreferrer">{p.name} Support</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className="footer-col-title">Studio &amp; Legal</p>
               <ul className="footer-links">
                 <li><a href="/products" onClick={(e) => handleNav(e, "/products")}>All Work</a></li>
                 <li><a href="/about" onClick={(e) => handleNav(e, "/about")}>About &amp; Craft</a></li>
                 <li><a href="/changelog" onClick={(e) => handleNav(e, "/changelog")}>Changelog</a></li>
                 <li><a href="/contact" onClick={(e) => handleNav(e, "/contact")}>Contact</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <p className="footer-col-title">Legal</p>
-              <ul className="footer-links">
                 <li><a href="/terms" onClick={(e) => handleNav(e, "/terms")}>Terms of Service</a></li>
                 <li><a href="/privacy" onClick={(e) => handleNav(e, "/privacy")}>Privacy Policy</a></li>
                 <li><a href="/refunds" onClick={(e) => handleNav(e, "/refunds")}>Refund Policy</a></li>
@@ -180,10 +156,11 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
           </div>
 
           <div className="footer-bottom">
-            <span>© 2026 DevWright Labs · Nassau, Bahamas.</span>
-            <span>
-              Software &amp; SaaS developer tools only — not a bank, exchange, or money transmitter.
-            </span>
+            <div className="footer-bottom-row">
+              <span>© 2026 DevWright Labs · Nassau, Bahamas.</span>
+              <span>Non-custodial software &amp; developer tools only — not a bank, exchange, or money transmitter.</span>
+            </div>
+            <p className="footer-disclaimer">{PI_NON_AFFILIATION_NOTICE}</p>
           </div>
         </div>
       </footer>

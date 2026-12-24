@@ -4,30 +4,22 @@ import {
   Briefcase,
   CreditCard,
   Globe,
+  LifeBuoy,
   Server,
   Shield,
   ShoppingBag,
 } from "lucide-react";
 import type { Product } from "../data/siteData";
 
-export const ProductIcon: React.FC<{
-  iconKey: Product["iconKey"];
-  size?: number;
-}> = ({ iconKey, size = 20 }) => {
+export const ProductIcon: React.FC<{ iconKey: Product["iconKey"]; size?: number }> = ({ iconKey, size = 20 }) => {
   switch (iconKey) {
-    case "server":
-      return <Server size={size} />;
-    case "credit-card":
-      return <CreditCard size={size} />;
-    case "shopping-bag":
-      return <ShoppingBag size={size} />;
-    case "briefcase":
-      return <Briefcase size={size} />;
-    case "shield":
-      return <Shield size={size} />;
+    case "server": return <Server size={size} />;
+    case "credit-card": return <CreditCard size={size} />;
+    case "shopping-bag": return <ShoppingBag size={size} />;
+    case "briefcase": return <Briefcase size={size} />;
+    case "shield": return <Shield size={size} />;
     case "globe":
-    default:
-      return <Globe size={size} />;
+    default: return <Globe size={size} />;
   }
 };
 
@@ -45,16 +37,33 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, navigate }) =
         : "status-open";
 
   return (
-    <article className="product-card">
+    <article className={"product-card " + (product.isDarkCard ? "product-card-dark" : "")}>
       <div className="product-card-top">
-        <div className={`icon-badge accent-${product.accent}`} aria-hidden="true">
+        <div className={"icon-badge accent-" + product.accent} aria-hidden="true">
           <ProductIcon iconKey={product.iconKey} size={21} />
         </div>
-        <span className={`status-pill ${statusClass}`}>
+        <span className={"status-pill " + statusClass}>
           <span className="live-dot" aria-hidden="true" />
           {product.statusLabel}
         </span>
       </div>
+
+      {product.screenshot && (
+        <a
+          href={product.liveUrl ?? "/products/" + product.slug}
+          target={product.liveUrl ? "_blank" : undefined}
+          rel={product.liveUrl ? "noopener noreferrer" : undefined}
+          className="product-shot-frame"
+          aria-label={"Preview of " + product.name}
+        >
+          <img
+            src={product.screenshot}
+            alt={product.name + " mobile interface screenshot"}
+            decoding="async"
+            className="product-shot-img"
+          />
+        </a>
+      )}
 
       <div>
         <div className="product-tag">{product.shortTag}</div>
@@ -71,7 +80,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, navigate }) =
             href={product.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary btn-sm"
+            className={"btn btn-sm " + (product.isDarkCard ? "btn-cherri" : "btn-primary")}
           >
             <span>Launch App</span>
             <ArrowUpRight size={15} />
@@ -80,22 +89,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, navigate }) =
           <a
             href="/contact"
             className="btn btn-primary btn-sm"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("/contact");
-            }}
+            onClick={(e) => { e.preventDefault(); navigate("/contact"); }}
           >
             <span>Inquire</span>
             <ArrowUpRight size={15} />
           </a>
         )}
+        {product.supportUrl && (
+          <a href={product.supportUrl} target="_blank" rel="noopener noreferrer" className="btn btn-quiet btn-sm">
+            <LifeBuoy size={14} />
+            <span>Support</span>
+          </a>
+        )}
         <a
-          href={`/products/${product.slug}`}
+          href={"/products/" + product.slug}
           className="btn btn-quiet btn-sm"
-          onClick={(e) => {
-            e.preventDefault();
-            navigate(`/products/${product.slug}`);
-          }}
+          onClick={(e) => { e.preventDefault(); navigate("/products/" + product.slug); }}
         >
           Details
         </a>
