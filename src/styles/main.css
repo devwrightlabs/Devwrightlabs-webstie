@@ -1670,6 +1670,42 @@ button {
 
   .site-footer a:not(.brand-link):not(.footer-email-link),
   main a:not(.btn):not(.back-link):not(.brand-link) {
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
+    min-width: 44px;
   }
+}
+
+/* Wave 4: skip-to-content link */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  background: #111827;
+  color: #FAF9F6;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 0 3px #D97706, 0 8px 24px rgba(17, 24, 39, 0.25);
+  transform: translateY(calc(-100% - 24px));
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #D97706;
+  outline-offset: 2px;
+}
+
+main#main:focus {
+  outline: none;
 }

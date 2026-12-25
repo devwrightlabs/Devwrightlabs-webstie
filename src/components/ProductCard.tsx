@@ -70,7 +70,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, navigate }) =
 
       <div>
         <div className="product-tag">{product.shortTag}</div>
-        <h3 className="product-name">{product.name}</h3>
+        <h2 className="product-name">{product.name}</h2>
       </div>
 
       <p className="product-summary">{product.summary}</p>

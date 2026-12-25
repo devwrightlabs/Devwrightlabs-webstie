@@ -30,3 +30,9 @@ for (const route of routes) {
 }
 
 console.log(`Generated static HTML entrypoints for ${routes.length} routes.`);
+
+// Cloudflare Pages serves dist/404.html (HTTP 404) for unknown URLs.
+// Use the SPA shell so the React app renders the full site header, nav,
+// main, and footer around the not-found page.
+fs.writeFileSync(path.join(distDir, "404.html"), indexHtml, "utf8");
+console.log("Generated SPA-shell dist/404.html for unknown routes.");

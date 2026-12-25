@@ -42,6 +42,20 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
 
   return (
     <div className="app-frame">
+      <a
+        href="#main"
+        className="skip-link"
+        onClick={(e) => {
+          e.preventDefault();
+          const main = document.getElementById("main");
+          if (main) {
+            main.focus({ preventScroll: true });
+            main.scrollIntoView({ block: "start" });
+          }
+        }}
+      >
+        Skip to content
+      </a>
       <header className="site-header">
         <div className="shell header-inner">
           <a href="/" className="brand-link" onClick={(e) => handleNav(e, "/")} aria-label="DevWright Labs home">
@@ -100,7 +114,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
         )}
       </header>
 
-      <main className="app-main">{children}</main>
+      <main id="main" className="app-main" tabIndex={-1}>{children}</main>
 
       <footer className="site-footer">
         <div className="shell">
