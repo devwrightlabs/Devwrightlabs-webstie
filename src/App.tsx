@@ -60,21 +60,55 @@ export const App: React.FC = () => {
     }
   }, [path]);
 
+  const isNotFound = (() => {
+    const known = ["/", "/products", "/about", "/changelog", "/contact", "/terms", "/privacy", "/refunds"];
+    if (known.includes(path)) return false;
+    if (path.startsWith("/products/")) {
+      return !findProductBySlug(path.slice("/products/".length));
+    }
+    return true;
+  })();
+
   // Keep <link rel="canonical"> and og:url in sync with the current route.
+  // On not-found routes: noindex, nofollow and no canonical / og:url.
   useEffect(() => {
     const origin = "https://devwright-labs-site.pages.dev";
+    let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.setAttribute("name", "robots");
+      document.head.appendChild(robots);
+    }
+    const canonicals = Array.from(document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]'));
+    const ogUrl = document.head.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+
+    if (isNotFound) {
+      robots.setAttribute("content", "noindex, nofollow");
+      canonicals.forEach((el) => el.remove());
+      if (ogUrl) ogUrl.remove();
+      return;
+    }
+
+    robots.setAttribute("content", "index, follow");
     const canonicalPath = path === "/" ? "/" : `${path}/`;
     const href = `${origin}${canonicalPath}`;
-    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    let link = canonicals[0];
+    canonicals.slice(1).forEach((el) => el.remove());
     if (!link) {
       link = document.createElement("link");
       link.setAttribute("rel", "canonical");
       document.head.appendChild(link);
     }
     link.setAttribute("href", href);
-    const ogUrl = document.head.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute("content", href);
-  }, [path]);
+    if (ogUrl) {
+      ogUrl.setAttribute("content", href);
+    } else {
+      const meta = document.createElement("meta");
+      meta.setAttribute("property", "og:url");
+      meta.setAttribute("content", href);
+      document.head.appendChild(meta);
+    }
+  }, [path, isNotFound]);
 
   const renderPage = () => {
     if (path === "/") return <HomePage navigate={navigate} />;

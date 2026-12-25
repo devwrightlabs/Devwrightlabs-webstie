@@ -92,6 +92,10 @@ const notFoundHtml = indexHtml
   .replace(
     '<meta name="twitter:title" content="DevWright Labs — AI-Powered Software Studio" />',
     `<meta name="twitter:title" content="${notFoundTitle}" />`
-  );
+  )
+  // 404 responses must not be indexed and must not claim a canonical URL.
+  .replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, nofollow" />')
+  .replace(/\s*<link rel="canonical"[^>]*>/, "")
+  .replace(/\s*<meta property="og:url"[^>]*>/, "");
 fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf8");
 console.log("Generated SPA-shell dist/404.html for unknown routes.");

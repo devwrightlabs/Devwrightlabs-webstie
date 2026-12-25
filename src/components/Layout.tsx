@@ -166,6 +166,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
                 key={item.href}
                 href={item.href}
                 className={"nav-link " + (isActive(item.href) ? "is-active" : "")}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 onClick={(e) => handleNav(e, item.href)}
               >
                 {item.label}
@@ -224,6 +225,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
                     key={item.href}
                     href={item.href}
                     className={"mobile-nav-link " + (isActive(item.href) ? "is-active" : "")}
+                    aria-current={isActive(item.href) ? "page" : undefined}
                     onClick={(e) => handleNav(e, item.href)}
                   >
                     <span>{item.label}</span>
