@@ -91,7 +91,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             <div className="hero-metrics">
               <div className="hero-metric">
                 <div className="hero-metric-val">5 Live</div>
-                <div className="hero-metric-label">Pi utility apps + /support hubs</div>
+                <div className="hero-metric-label">Pi apps +<br className="stat-break" /> support hubs</div>
               </div>
               <div className="hero-metric">
                 <div className="hero-metric-val">100%</div>

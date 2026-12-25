@@ -1748,3 +1748,14 @@ main#main:focus {
 .menu-toggle.is-menu-open {
   visibility: hidden;
 }
+
+/* Wave 6: balanced stat caption lines on narrow mobile columns */
+.stat-break {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  .stat-break {
+    display: block;
+  }
+}
