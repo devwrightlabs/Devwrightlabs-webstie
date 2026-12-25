@@ -1608,8 +1608,24 @@ button {
   width: 100%;
 }
 
-/* Wave 3: mobile tap targets >= 44x44px (mobile/tablet below desktop nav breakpoint) */
-@media (max-width: 819px) {
+/* Wave 8: WCAG 2.2 AA target size >= 24px for inline/footer links on desktop. */
+.back-link,
+.footer-email-link,
+.launcher-foot a,
+.footer-links a,
+.site-footer a:not(.brand-link),
+main a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.footer-links {
+  gap: 4px;
+}
+
+/* Wave 3: mobile tap targets >= 44x44px. Wave 8: extended through tablet widths up to 1024px. */
+@media (max-width: 1024px) {
   .brand-link {
     min-height: 44px;
     min-width: 44px;
@@ -1647,11 +1663,14 @@ button {
     color: #FFFFFF;
   }
 
+  /* Qualified selectors outrank the Wave 8 desktop "main a:not(.btn)" / "footer a:not(.brand-link)" 24px rules. */
+  main a.back-link,
   .back-link {
     min-height: 44px;
     min-width: 44px;
   }
 
+  .site-footer a.footer-email-link,
   .footer-email-link {
     min-height: 44px;
     min-width: 44px;
@@ -1676,6 +1695,26 @@ button {
     min-width: 44px;
   }
 }
+
+/* Wave 8: desktop nav links and header CTA reach 44px on tablet widths (820-1024px). */
+@media (min-width: 820px) and (max-width: 1024px) {
+  .desktop-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+  }
+
+  .header-inner > *,
+  .desktop-nav,
+  .header-actions {
+    flex-shrink: 0;
+  }
+}
+
 
 /* Wave 4: skip-to-content link */
 .skip-link {
