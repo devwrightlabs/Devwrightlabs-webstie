@@ -793,7 +793,7 @@ button {
 
 .status-preview {
   background: var(--gold-soft);
-  color: var(--gold);
+  color: #92400E;
 }
 
 .status-open {
@@ -882,7 +882,7 @@ button {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--gold);
+  color: #B45309;
 }
 
 .lane-title {
@@ -1606,4 +1606,70 @@ button {
 .product-actions .btn-sm {
   justify-content: center;
   width: 100%;
+}
+
+/* Wave 3: mobile tap targets >= 44x44px (mobile/tablet below desktop nav breakpoint) */
+@media (max-width: 819px) {
+  .brand-link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .btn,
+  .btn-sm {
+    min-height: 44px;
+  }
+
+  .filter-chip,
+  .filter-pill,
+  .intent-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .filter-chip {
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--ink-secondary);
+  }
+
+  .filter-chip.is-active {
+    background: var(--obsidian);
+    border-color: var(--obsidian);
+    color: #FFFFFF;
+  }
+
+  .back-link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .footer-email-link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .footer-links {
+    gap: 2px;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .site-footer a:not(.brand-link):not(.footer-email-link),
+  main a:not(.btn):not(.back-link):not(.brand-link) {
+    min-height: 44px;
+  }
 }
