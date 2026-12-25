@@ -1709,3 +1709,36 @@ button {
 main#main:focus {
   outline: none;
 }
+
+/* Wave 5: mobile menu dialog close control */
+.mobile-drawer-head {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.mobile-menu-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.mobile-menu-close:hover {
+  border-color: var(--teal-border);
+  background: var(--surface-subtle);
+}
+
+.mobile-drawer:focus {
+  outline: none;
+}

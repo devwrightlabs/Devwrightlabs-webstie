@@ -60,6 +60,22 @@ export const App: React.FC = () => {
     }
   }, [path]);
 
+  // Keep <link rel="canonical"> and og:url in sync with the current route.
+  useEffect(() => {
+    const origin = "https://devwright-labs-site.pages.dev";
+    const canonicalPath = path === "/" ? "/" : `${path}/`;
+    const href = `${origin}${canonicalPath}`;
+    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.setAttribute("rel", "canonical");
+      document.head.appendChild(link);
+    }
+    link.setAttribute("href", href);
+    const ogUrl = document.head.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", href);
+  }, [path]);
+
   const renderPage = () => {
     if (path === "/") return <HomePage navigate={navigate} />;
     if (path === "/products") return <ProductsPage navigate={navigate} />;

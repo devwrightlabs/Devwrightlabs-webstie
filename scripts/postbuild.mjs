@@ -23,10 +23,24 @@ const routes = [
   "refunds",
 ];
 
+const ORIGIN = "https://devwright-labs-site.pages.dev";
+const homeCanonical = `<link rel="canonical" href="${ORIGIN}/" />`;
+if (!indexHtml.includes(homeCanonical)) {
+  throw new Error("Expected homepage canonical link in dist/index.html");
+}
+
 for (const route of routes) {
   const dir = path.join(distDir, route);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), indexHtml, "utf8");
+  // Give each prerendered route its own canonical URL and og:url in the static HTML.
+  const routeUrl = `${ORIGIN}/${route}/`;
+  const routeHtml = indexHtml
+    .replace(homeCanonical, `<link rel="canonical" href="${routeUrl}" />`)
+    .replace(
+      `<meta property="og:url" content="${ORIGIN}/" />`,
+      `<meta property="og:url" content="${routeUrl}" />`
+    );
+  fs.writeFileSync(path.join(dir, "index.html"), routeHtml, "utf8");
 }
 
 console.log(`Generated static HTML entrypoints for ${routes.length} routes.`);

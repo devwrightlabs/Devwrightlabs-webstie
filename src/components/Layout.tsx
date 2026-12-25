@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight, Mail } from "lucide-react";
 import { CONTACT_EMAIL, PI_NON_AFFILIATION_NOTICE, PRODUCTS } from "../data/siteData";
 
@@ -28,6 +28,101 @@ export const BrandMark: React.FC = () => (
 export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const supportProducts = PRODUCTS.filter((p) => p.supportUrl);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuDialogRef = useRef<HTMLDivElement>(null);
+  const skipLinkRef = useRef<HTMLAnchorElement>(null);
+  const brandLinkRef = useRef<HTMLAnchorElement>(null);
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const headerCtaRef = useRef<HTMLAnchorElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
+  const wasMenuOpen = useRef(false);
+
+  const closeMenu = (restoreFocus = true) => {
+    setMenuOpen(false);
+    if (restoreFocus) {
+      requestAnimationFrame(() => menuButtonRef.current?.focus());
+    }
+  };
+
+  // Focus management, Escape-to-close, Tab trap, and inert background while the mobile menu dialog is open.
+  useEffect(() => {
+    const background = [
+      skipLinkRef.current,
+      brandLinkRef.current,
+      desktopNavRef.current,
+      headerCtaRef.current,
+      mainRef.current,
+      footerRef.current,
+    ].filter((el): el is HTMLElement => Boolean(el));
+
+    if (!menuOpen) {
+      background.forEach((el) => el.removeAttribute("inert"));
+      if (wasMenuOpen.current) {
+        wasMenuOpen.current = false;
+      }
+      return;
+    }
+
+    wasMenuOpen.current = true;
+    background.forEach((el) => el.setAttribute("inert", ""));
+
+    const dialog = menuDialogRef.current;
+    const focusables = () =>
+      dialog
+        ? Array.from(
+            dialog.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          ).filter((el) => el.getClientRects().length > 0)
+        : [];
+
+    const first = focusables()[0];
+    (first ?? dialog)?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab" || !dialog) return;
+      const items = focusables();
+      if (items.length === 0) {
+        e.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const firstItem = items[0];
+      const lastItem = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (!active || !dialog.contains(active)) {
+        e.preventDefault();
+        (e.shiftKey ? lastItem : firstItem).focus();
+      } else if (e.shiftKey && active === firstItem) {
+        e.preventDefault();
+        lastItem.focus();
+      } else if (!e.shiftKey && active === lastItem) {
+        e.preventDefault();
+        firstItem.focus();
+      }
+    };
+
+    // If the viewport grows to desktop while open, close the menu.
+    const mq = window.matchMedia("(min-width: 820px)");
+    const onViewport = () => {
+      if (mq.matches) setMenuOpen(false);
+    };
+    mq.addEventListener("change", onViewport);
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      mq.removeEventListener("change", onViewport);
+      background.forEach((el) => el.removeAttribute("inert"));
+    };
+  }, [menuOpen]);
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -43,6 +138,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
   return (
     <div className="app-frame">
       <a
+        ref={skipLinkRef}
         href="#main"
         className="skip-link"
         onClick={(e) => {
@@ -58,12 +154,12 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
       </a>
       <header className="site-header">
         <div className="shell header-inner">
-          <a href="/" className="brand-link" onClick={(e) => handleNav(e, "/")} aria-label="DevWright Labs home">
+          <a ref={brandLinkRef} href="/" className="brand-link" onClick={(e) => handleNav(e, "/")} aria-label="DevWright Labs home">
             <BrandMark />
             <span className="brand-text">DevWright <span>Labs</span></span>
           </a>
 
-          <nav className="desktop-nav" aria-label="Primary navigation">
+          <nav ref={desktopNavRef} className="desktop-nav" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
@@ -77,15 +173,21 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
           </nav>
 
           <div className="header-actions">
-            <a href="/contact" className="btn btn-primary btn-sm header-cta" onClick={(e) => handleNav(e, "/contact")}>
+            <a ref={headerCtaRef} href="/contact" className="btn btn-primary btn-sm header-cta" onClick={(e) => handleNav(e, "/contact")}>
               Start a Project
             </a>
             <button
+              ref={menuButtonRef}
               type="button"
               className="menu-toggle"
               aria-expanded={menuOpen}
+              aria-controls="mobile-site-menu"
+              aria-haspopup="dialog"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMenuOpen((v) => !v)}
+              onClick={() => {
+                if (menuOpen) closeMenu(true);
+                else setMenuOpen(true);
+              }}
             >
               {menuOpen ? <X size={18} /> : <Menu size={18} />}
               <span>{menuOpen ? "Close" : "Menu"}</span>
@@ -94,8 +196,27 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
         </div>
 
         {menuOpen && (
-          <div className="mobile-drawer">
+          <div
+            ref={menuDialogRef}
+            id="mobile-site-menu"
+            className="mobile-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            tabIndex={-1}
+          >
             <div className="shell">
+              <div className="mobile-drawer-head">
+                <button
+                  type="button"
+                  className="mobile-menu-close"
+                  aria-label="Close site navigation"
+                  onClick={() => closeMenu(true)}
+                >
+                  <X size={18} aria-hidden="true" />
+                  <span>Close</span>
+                </button>
+              </div>
               <nav className="mobile-nav-list" aria-label="Mobile navigation">
                 {NAV_ITEMS.map((item) => (
                   <a
@@ -114,9 +235,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
         )}
       </header>
 
-      <main id="main" className="app-main" tabIndex={-1}>{children}</main>
+      <main ref={mainRef} id="main" className="app-main" tabIndex={-1}>{children}</main>
 
-      <footer className="site-footer">
+      <footer ref={footerRef} className="site-footer">
         <div className="shell">
           <div className="footer-grid">
             <div>
