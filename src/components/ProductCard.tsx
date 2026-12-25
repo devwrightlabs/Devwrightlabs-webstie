@@ -63,7 +63,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, navigate }) =
             decoding="sync"
             width={390}
             height={844}
-            className="product-shot-img"
+            className={"product-shot-img" + (product.slug === "cherri-hosting" ? " product-shot-img-cherri" : "")}
           />
         </a>
       )}
