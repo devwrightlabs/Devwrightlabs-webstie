@@ -1742,3 +1742,9 @@ main#main:focus {
 .mobile-drawer:focus {
   outline: none;
 }
+
+/* Wave 5 follow-up: hide the header toggle while the dialog is open so only one Close button shows.
+   visibility:hidden keeps its space (no layout shift) and keeps it mounted so focus can return to it. */
+.menu-toggle.is-menu-open {
+  visibility: hidden;
+}

@@ -84,7 +84,8 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
       if (e.key === "Escape") {
         e.preventDefault();
         setMenuOpen(false);
-        menuButtonRef.current?.focus();
+        // Wait for React to re-render so the header Menu button is visible again before focusing it.
+        requestAnimationFrame(() => menuButtonRef.current?.focus());
         return;
       }
       if (e.key !== "Tab" || !dialog) return;
@@ -179,7 +180,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentPath, navigate, children 
             <button
               ref={menuButtonRef}
               type="button"
-              className="menu-toggle"
+              className={"menu-toggle" + (menuOpen ? " is-menu-open" : "")}
               aria-expanded={menuOpen}
               aria-controls="mobile-site-menu"
               aria-haspopup="dialog"
