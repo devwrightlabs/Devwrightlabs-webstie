@@ -4,10 +4,14 @@ import {
   Briefcase,
   CreditCard,
   Globe,
+  Images,
   LifeBuoy,
+  Lock,
+  Package,
   Server,
   Shield,
   ShoppingBag,
+  Crosshair,
 } from "lucide-react";
 import type { Product } from "../data/siteData";
 
@@ -18,10 +22,23 @@ export const ProductIcon: React.FC<{ iconKey: Product["iconKey"]; size?: number 
     case "shopping-bag": return <ShoppingBag size={size} />;
     case "briefcase": return <Briefcase size={size} />;
     case "shield": return <Shield size={size} />;
+    case "images": return <Images size={size} />;
+    case "crosshair": return <Crosshair size={size} />;
+    case "package": return <Package size={size} />;
+    case "lock": return <Lock size={size} />;
     case "globe":
     default: return <Globe size={size} />;
   }
 };
+
+export function statusClassFor(tone: Product["statusTone"]): string {
+  switch (tone) {
+    case "live": return "status-live";
+    case "preview": return "status-preview";
+    case "pending": return "status-pending";
+    default: return "status-open";
+  }
+}
 
 interface ProductCardProps {
   product: Product;
@@ -29,12 +46,8 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, navigate }) => {
-  const statusClass =
-    product.statusTone === "live"
-      ? "status-live"
-      : product.statusTone === "preview"
-        ? "status-preview"
-        : "status-open";
+  const statusClass = statusClassFor(product.statusTone);
+  const isPending = product.statusTone === "pending";
 
   return (
     <article className={"product-card " + (product.isDarkCard ? "product-card-dark" : "")}>
@@ -78,7 +91,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, navigate }) =
       <div className="product-fact">{product.keyFact}</div>
 
       <div className="product-actions">
-        {product.liveUrl ? (
+        {isPending ? (
+          <span className="btn btn-sm btn-pending" aria-disabled="true">
+            <span>Pending · Under Development</span>
+          </span>
+        ) : product.liveUrl ? (
           <a
             href={product.liveUrl}
             target="_blank"

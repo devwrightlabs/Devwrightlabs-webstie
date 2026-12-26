@@ -10,7 +10,7 @@ export interface Product {
   shortTag: string;
   category: string;
   statusLabel: string;
-  statusTone: "live" | "preview" | "open";
+  statusTone: "live" | "preview" | "open" | "pending";
   liveUrl?: string;
   supportUrl?: string;
   screenshot?: string;
@@ -18,7 +18,7 @@ export interface Product {
   ctaLabel: string;
   keyFact: string;
   accent: ProductAccent;
-  iconKey: "server" | "credit-card" | "shopping-bag" | "briefcase" | "shield" | "globe";
+  iconKey: "server" | "credit-card" | "shopping-bag" | "briefcase" | "shield" | "globe" | "images" | "crosshair" | "package" | "lock";
   tagline: string;
   summary: string;
   liveNowNote: string;
@@ -75,7 +75,7 @@ export const PRODUCTS: Product[] = [
     category: "Non-Custodial Checkout Software",
     statusLabel: "Live",
     statusTone: "live",
-    liveUrl: "https://pi-gateway-app.pages.dev",
+    liveUrl: "https://pegpay9898.pinet.com",
     supportUrl: "https://pi-gateway-app.pages.dev/support",
     screenshot: "/screenshots/pegpay.png",
     ctaLabel: "Open PegPay",
@@ -231,6 +231,108 @@ export const PRODUCTS: Product[] = [
       "Cloudflare Pages + R2 immutable asset prefixes with isolated D1 databases",
       "IPFS content-addressed storage readiness and .pi domain routing checks",
       "Phone-native mobile interface crafted for 375–430px Pi Browser screens",
+    ],
+  },
+  {
+    slug: "gatherroom",
+    name: "GatherRoom",
+    track: "flagship",
+    shortTag: "Pi Community · Live Events",
+    category: "Live Event Photo Wall & Crowd Trivia",
+    statusLabel: "Pending · Under Development",
+    statusTone: "pending",
+    ctaLabel: "Pending · Under Development",
+    keyFact: "Live photo wall · Crowd trivia rooms",
+    accent: "coral",
+    iconKey: "images",
+    tagline: "Turn a Pi community meetup into a shared live photo wall and trivia room.",
+    summary: "Live event photo wall & interactive crowd trivia rooms for Pi communities.",
+    liveNowNote:
+      "Pending / Under Development. GatherRoom is still being built and is not open to the public yet.",
+    highlights: [
+      "Live event photo wall for Pi community gatherings",
+      "Interactive crowd trivia rooms for Pioneers at the same event",
+    ],
+    architecture: [
+      "In active development for Pi Browser",
+      "Public launch link will be added here once GatherRoom is ready",
+    ],
+  },
+  {
+    slug: "strikegrid",
+    name: "StrikeGrid",
+    track: "flagship",
+    shortTag: "Pi Game · 3D Arena Shooter",
+    category: "3D 4v4 Multiplayer Arena Shooter",
+    statusLabel: "Pending · Under Development",
+    statusTone: "pending",
+    ctaLabel: "Pending · Under Development",
+    keyFact: "Stylized 3D · 4v4 arena matches",
+    accent: "amber",
+    iconKey: "crosshair",
+    tagline: "A stylized 3D 4v4 arena shooter built to play inside Pi Browser.",
+    summary: "Stylized 3D 4v4 multiplayer arena shooter built for Pi Browser.",
+    liveNowNote:
+      "Pending / Under Development. StrikeGrid is still being built and is not open to the public yet.",
+    highlights: [
+      "Stylized 3D arena built for Pi Browser",
+      "4v4 multiplayer matches",
+    ],
+    architecture: [
+      "In active development for Pi Browser",
+      "Public launch link will be added here once StrikeGrid is ready",
+    ],
+  },
+  {
+    slug: "movebox",
+    name: "MoveBox",
+    track: "flagship",
+    shortTag: "Pi Utility · Moving Organizer",
+    category: "Moving Inventory & Packing Organizer",
+    statusLabel: "Pending · Under Development",
+    statusTone: "pending",
+    ctaLabel: "Pending · Under Development",
+    keyFact: "QR-labeled boxes · Damage proof",
+    accent: "teal",
+    iconKey: "package",
+    tagline: "Keep every moving box labeled, packed, and documented.",
+    summary: "QR-labeled moving inventory, damage proof & packing organizer for Pi Pioneers.",
+    liveNowNote:
+      "Pending / Under Development. MoveBox is still being built and is not open to the public yet.",
+    highlights: [
+      "QR-labeled moving inventory for every box",
+      "Damage proof records for the move",
+      "Packing organizer built for Pi Pioneers",
+    ],
+    architecture: [
+      "In active development for Pi Browser",
+      "Public launch link will be added here once MoveBox is ready",
+    ],
+  },
+  {
+    slug: "scopelock",
+    name: "ScopeLock",
+    track: "flagship",
+    shortTag: "Pi Utility · Freelance Scope",
+    category: "Project Scope & Milestone Tracker",
+    statusLabel: "Pending · Under Development",
+    statusTone: "pending",
+    ctaLabel: "Pending · Under Development",
+    keyFact: "Scope sign-off · Change orders · Milestones",
+    accent: "purple",
+    iconKey: "lock",
+    tagline: "Keep freelance scope, change orders, and milestones clear for both sides.",
+    summary: "Plain-English project scope, change-order sign-off & milestone tracker for Pi freelancers and clients.",
+    liveNowNote:
+      "Pending / Under Development. ScopeLock is still being built and is not open to the public yet.",
+    highlights: [
+      "Plain-English project scope for Pi freelancers and clients",
+      "Change-order sign-off before extra work starts",
+      "Milestone tracker both sides can follow",
+    ],
+    architecture: [
+      "In active development for Pi Browser",
+      "Public launch link will be added here once ScopeLock is ready",
     ],
   },
   {

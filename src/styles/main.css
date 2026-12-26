@@ -1798,3 +1798,28 @@ main#main:focus {
     display: block;
   }
 }
+
+/* Pending / Under Development apps: muted badge and a non-interactive coming-soon action. */
+.status-pending {
+  background: var(--surface-subtle, #EEF1F4);
+  color: #3F4A5A;
+  border: 1px dashed #9AA5B4;
+}
+
+.status-pending .live-dot {
+  background: transparent;
+  border: 1.5px solid currentColor;
+}
+
+.btn-pending,
+.btn-pending:hover,
+.btn-pending:active {
+  background: var(--surface-subtle, #EEF1F4);
+  color: #3F4A5A;
+  border: 1px dashed #9AA5B4;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  white-space: normal;
+  text-align: center;
+}

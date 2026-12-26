@@ -9,6 +9,7 @@ interface ProductsPageProps {
 export const ProductsPage: React.FC<ProductsPageProps> = ({ navigate }) => {
   const [filter, setFilter] = useState<"all" | "flagship" | "services">("all");
   const visible = filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.track === filter);
+  const flagshipCount = PRODUCTS.filter((p) => p.track === "flagship").length;
 
   return (
     <>
@@ -17,8 +18,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ navigate }) => {
           <p className="kicker">Product &amp; Service Directory</p>
           <h1 className="page-title">The DevWright Labs lineup.</h1>
           <p className="page-lede">
-            Five Pi Network flagship apps live on Cloudflare edge infrastructure, plus custom
-            Bahamian SMB Web &amp; Payments engineering.
+            Five Pi Network flagship apps live on Cloudflare edge infrastructure, four more Pi apps
+            pending and under development, plus custom Bahamian SMB Web &amp; Payments engineering.
           </p>
 
           <div style={{ marginTop: 24 }}>
@@ -39,7 +40,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ navigate }) => {
                 className={`filter-pill ${filter === "flagship" ? "is-active" : ""}`}
                 onClick={() => setFilter("flagship")}
               >
-                Pi Flagship (5)
+                Pi Flagship ({flagshipCount})
               </button>
               <button
                 type="button"

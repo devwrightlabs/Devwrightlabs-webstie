@@ -35,6 +35,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
   const [copied, setCopied] = useState<boolean>(false);
 
   const flagshipApps = PRODUCTS.filter((p) => p.track === "flagship");
+  const liveFlagshipApps = flagshipApps.filter((p) => p.liveUrl && p.statusTone !== "pending");
   const visibleProducts = filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.track === filter);
   const activePreset = INQUIRY_PRESETS.find((p) => p.id === presetId) ?? INQUIRY_PRESETS[0];
   const mailtoHref = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(activePreset.subject) + "&body=" + encodeURIComponent(activePreset.body);
@@ -117,7 +118,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
 
             <div className="launcher-list">
-              {flagshipApps.map((app) => (
+              {liveFlagshipApps.map((app) => (
                 <a key={app.slug} href={app.liveUrl} target="_blank" rel="noopener noreferrer" className="launcher-row">
                   <div className={"icon-badge accent-" + app.accent} aria-hidden="true">
                     <ProductIcon iconKey={app.iconKey} size={18} />

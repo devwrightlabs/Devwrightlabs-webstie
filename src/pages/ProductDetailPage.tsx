@@ -1,7 +1,7 @@
 import React from "react";
 import { ArrowLeft, ArrowUpRight, Check, LifeBuoy } from "lucide-react";
 import type { Product } from "../data/siteData";
-import { ProductIcon } from "../components/ProductCard";
+import { ProductIcon, statusClassFor } from "../components/ProductCard";
 
 interface ProductDetailPageProps {
   product: Product;
@@ -9,12 +9,8 @@ interface ProductDetailPageProps {
 }
 
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ product, navigate }) => {
-  const statusClass =
-    product.statusTone === "live"
-      ? "status-live"
-      : product.statusTone === "preview"
-        ? "status-preview"
-        : "status-open";
+  const statusClass = statusClassFor(product.statusTone);
+  const isPending = product.statusTone === "pending";
 
   return (
     <>
@@ -40,7 +36,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ product, n
           <p className="page-lede">{product.tagline}</p>
 
           <div className="hero-cta-row" style={{ marginTop: 22 }}>
-            {product.liveUrl ? (
+            {isPending ? (
+              <span className="btn btn-pending" aria-disabled="true">
+                <span>Pending · Under Development</span>
+              </span>
+            ) : product.liveUrl ? (
               <a href={product.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 <span>{product.ctaLabel}</span>
                 <ArrowUpRight size={17} />
