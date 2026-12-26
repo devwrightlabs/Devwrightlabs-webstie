@@ -18,8 +18,8 @@ const NAV_ITEMS = [
 
 export const BrandMark: React.FC = () => (
   <svg className="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <rect width="64" height="64" rx="16" fill="#5B21B6" />
-    <rect x="4" y="4" width="56" height="56" rx="12" stroke="#F59E0B" strokeOpacity="0.55" strokeWidth="1.5" />
+    <rect width="64" height="64" rx="16" fill="#111827" />
+    <rect x="4" y="4" width="56" height="56" rx="12" stroke="#F59E0B" strokeOpacity="0.9" strokeWidth="1.5" />
     <path d="M32 14L48 32L32 50L16 32L32 14Z" stroke="#FAF9F6" strokeWidth="3.2" strokeLinejoin="round" />
     <path d="M32 23L40 32L32 41L24 32L32 23Z" fill="#F59E0B" />
   </svg>

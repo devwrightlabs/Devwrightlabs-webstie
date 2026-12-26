@@ -39,7 +39,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ kind, navigate }) => {
               <h2>3. Acceptable Use</h2>
               <p>
                 You agree to use DevWright Labs software lawfully and in compliance with applicable Pi ecosystem and local regulations. Questions can be directed to{" "}
-                <a href={"mailto:" + CONTACT_EMAIL} style={{ color: "var(--purple)", fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
+                <a href={"mailto:" + CONTACT_EMAIL} style={{ color: "var(--brand)", fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
               </p>
             </>
           )}
@@ -57,7 +57,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ kind, navigate }) => {
               <h2>3. Contact Inquiries</h2>
               <p>
                 Emails sent to{" "}
-                <a href={"mailto:" + CONTACT_EMAIL} style={{ color: "var(--purple)", fontWeight: 600 }}>{CONTACT_EMAIL}</a>{" "}
+                <a href={"mailto:" + CONTACT_EMAIL} style={{ color: "var(--brand)", fontWeight: 600 }}>{CONTACT_EMAIL}</a>{" "}
                 are used solely to respond to your project or support request.
               </p>
             </>
@@ -72,7 +72,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ kind, navigate }) => {
               <h2>How to Request a Refund</h2>
               <p>
                 Email{" "}
-                <a href={"mailto:" + CONTACT_EMAIL} style={{ color: "var(--purple)", fontWeight: 600 }}>{CONTACT_EMAIL}</a>{" "}
+                <a href={"mailto:" + CONTACT_EMAIL} style={{ color: "var(--brand)", fontWeight: 600 }}>{CONTACT_EMAIL}</a>{" "}
                 with your product name, transaction or receipt reference, and date of purchase, or open a ticket in the relevant app&apos;s live /support hub.
               </p>
             </>

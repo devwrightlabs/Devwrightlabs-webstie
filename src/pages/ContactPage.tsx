@@ -51,7 +51,7 @@ export const ContactPage: React.FC = () => {
             <div className="info-card">
               <h2>Studio Base</h2>
               <p style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600, color: "var(--ink)", marginBottom: 10 }}>
-                <MapPin size={17} style={{ color: "var(--purple)" }} />
+                <MapPin size={17} style={{ color: "var(--brand)" }} />
                 Nassau, New Providence, The Bahamas
               </p>
               <p style={{ color: "var(--ink-secondary)", margin: 0 }}>
@@ -62,7 +62,7 @@ export const ContactPage: React.FC = () => {
 
           <div className="info-card">
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-              <LifeBuoy size={19} style={{ color: "var(--purple)" }} />
+              <LifeBuoy size={19} style={{ color: "var(--brand)" }} />
               <h2 style={{ margin: 0 }}>Product Support Hubs</h2>
             </div>
             <p style={{ color: "var(--ink-secondary)", marginTop: 0, marginBottom: 20 }}>
