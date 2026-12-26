@@ -1,5 +1,5 @@
 :root {
-  /* Warm Editorial Studio Palette — Alabaster, Royal Purple, Amber-Gold, Charcoal/Slate */
+  /* Warm Editorial Studio Palette — Alabaster, DW-logo Navy, Amber-Gold, Charcoal/Slate */
   --bg: #FAF9F6;
   --bg-warm: #F3EFE8;
   --surface: #FFFFFF;
@@ -10,16 +10,18 @@
   --border: rgba(30, 41, 59, 0.1);
   --border-strong: rgba(30, 41, 59, 0.18);
 
-  /* Signature Accents */
-  --purple: #5B21B6;
-  --purple-hover: #6D28D9;
-  --purple-soft: #F3EEFF;
-  --purple-border: rgba(91, 33, 182, 0.22);
+  /* Signature Accents — deep amber-gold ink (7:1 on alabaster) with gold-soft tints */
+  --brand: #92400E;
+  --brand-hover: #6B440B;
+  --brand-soft: #FEF3C7;
+  --brand-border: rgba(217, 119, 6, 0.32);
+  --navy: #111827;
+  --navy-hover: #1F2937;
 
-  --teal: #5B21B6;
-  --teal-hover: #6D28D9;
-  --teal-soft: #F3EEFF;
-  --teal-border: rgba(91, 33, 182, 0.22);
+  --teal: var(--brand);
+  --teal-hover: var(--brand-hover);
+  --teal-soft: var(--brand-soft);
+  --teal-border: var(--brand-border);
 
   --obsidian: #111827;
   --obsidian-hover: #1F2937;
@@ -39,8 +41,8 @@
   /* Product Accent Tokens */
   --accent-teal-bg: rgba(15, 181, 174, 0.16);
   --accent-teal-fg: #0FB5AE;
-  --accent-purple-bg: #F3EEFF;
-  --accent-purple-fg: #5B21B6;
+  --accent-navy-bg: #EEF1F5;
+  --accent-navy-fg: #111827;
   --accent-amber-bg: #FEF3C7;
   --accent-amber-fg: #B45309;
   --accent-coral-bg: #FCECE7;
@@ -177,7 +179,7 @@ button {
   height: 34px;
   border-radius: 10px;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(91, 33, 182, 0.22);
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.28);
 }
 
 .brand-text {
@@ -364,7 +366,7 @@ button {
   position: relative;
   padding: 36px 0 48px;
   background:
-    radial-gradient(640px 360px at 8% 0%, rgba(91, 33, 182, 0.08), transparent 68%),
+    radial-gradient(640px 360px at 8% 0%, rgba(17, 24, 39, 0.06), transparent 68%),
     radial-gradient(560px 360px at 92% 10%, rgba(217, 145, 38, 0.11), transparent 70%),
     var(--bg);
   border-bottom: 1px solid var(--border);
@@ -1117,7 +1119,7 @@ button {
 .page-hero {
   padding: 40px 0 36px;
   background:
-    radial-gradient(560px 300px at 10% 0%, rgba(91, 33, 182, 0.07), transparent 70%),
+    radial-gradient(560px 300px at 10% 0%, rgba(17, 24, 39, 0.05), transparent 70%),
     var(--bg);
   border-bottom: 1px solid var(--border);
 }
@@ -1315,10 +1317,10 @@ button {
 }
 
 
-/* Purple icon accent */
-.accent-purple {
-  background: var(--accent-purple-bg);
-  color: var(--accent-purple-fg);
+/* Navy icon accent (DW logo navy) */
+.accent-navy {
+  background: var(--accent-navy-bg);
+  color: var(--accent-navy-fg);
 }
 
 /* Product Card Screenshot Preview */
@@ -1507,8 +1509,8 @@ button {
 }
 
 .support-hub-card:hover {
-  border-color: var(--purple-border);
-  background: var(--purple-soft);
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
   transform: translateY(-1px);
 }
 
@@ -1532,11 +1534,11 @@ button {
   margin-top: 14px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--purple);
+  color: var(--brand);
 }
 
 .footer-email-link:hover {
-  color: var(--purple-hover);
+  color: var(--brand-hover);
   text-decoration: underline;
 }
 

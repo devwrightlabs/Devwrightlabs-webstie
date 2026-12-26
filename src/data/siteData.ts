@@ -1,6 +1,6 @@
 export type ProductTrack = "flagship" | "services";
 
-export type ProductAccent = "teal" | "purple" | "amber" | "coral" | "forest" | "slate";
+export type ProductAccent = "teal" | "navy" | "amber" | "coral" | "forest" | "slate";
 
 export interface Product {
   slug: string;
@@ -179,7 +179,7 @@ export const PRODUCTS: Product[] = [
     screenshot: "/screenshots/plu-lumina.png",
     ctaLabel: "Open PLU-Lumina",
     keyFact: "Read-only safety · Shield + Testnet Studio",
-    accent: "purple",
+    accent: "navy",
     iconKey: "shield",
     tagline: "Don't trust a Pi token or contract blind.",
     summary:
@@ -319,7 +319,7 @@ export const PRODUCTS: Product[] = [
     statusTone: "pending",
     ctaLabel: "Pending · Under Development",
     keyFact: "Scope sign-off · Change orders · Milestones",
-    accent: "purple",
+    accent: "navy",
     iconKey: "lock",
     tagline: "Keep freelance scope, change orders, and milestones clear for both sides.",
     summary: "Plain-English project scope, change-order sign-off & milestone tracker for Pi freelancers and clients.",
