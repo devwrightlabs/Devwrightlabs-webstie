@@ -28,7 +28,7 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ navigate }) => {
                 <div className="changelog-meta">
                   <span>{entry.date}</span>
                   <span>·</span>
-                  <span style={{ color: "var(--teal)", fontWeight: 600 }}>{entry.category}</span>
+                  <span style={{ color: "var(--brand)", fontWeight: 600 }}>{entry.category}</span>
                   <span>·</span>
                   {entry.productSlug ? (
                     <a

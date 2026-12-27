@@ -18,10 +18,6 @@
   --navy: #111827;
   --navy-hover: #1F2937;
 
-  --teal: var(--brand);
-  --teal-hover: var(--brand-hover);
-  --teal-soft: var(--brand-soft);
-  --teal-border: var(--brand-border);
 
   --obsidian: #111827;
   --obsidian-hover: #1F2937;
@@ -112,7 +108,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -192,7 +188,7 @@ button {
 }
 
 .brand-text span {
-  color: var(--teal);
+  color: var(--brand);
 }
 
 .desktop-nav {
@@ -222,8 +218,8 @@ button {
 }
 
 .nav-link.is-active {
-  background: var(--teal-soft);
-  color: var(--teal);
+  background: var(--brand-soft);
+  color: var(--brand);
   font-weight: 600;
 }
 
@@ -262,7 +258,7 @@ button {
 }
 
 .menu-toggle:hover {
-  border-color: var(--teal-border);
+  border-color: var(--brand-border);
   background: var(--surface-subtle);
 }
 
@@ -297,8 +293,8 @@ button {
 }
 
 .mobile-nav-link.is-active {
-  background: var(--teal-soft);
-  color: var(--teal);
+  background: var(--brand-soft);
+  color: var(--brand);
 }
 
 /* Buttons */
@@ -347,18 +343,18 @@ button {
 }
 
 .btn-secondary:hover {
-  border-color: var(--teal-border);
+  border-color: var(--brand-border);
   background: var(--surface-subtle);
 }
 
 .btn-quiet {
   background: transparent;
-  color: var(--teal);
+  color: var(--brand);
   padding-inline: 12px;
 }
 
 .btn-quiet:hover {
-  background: var(--teal-soft);
+  background: var(--brand-soft);
 }
 
 /* Editorial Hero */
@@ -429,7 +425,7 @@ button {
 }
 
 .hero-title-accent {
-  color: var(--teal);
+  color: var(--brand);
 }
 
 .hero-lede {
@@ -504,7 +500,7 @@ button {
   position: absolute;
   inset: 0 0 auto 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--teal) 0%, var(--gold-bright) 100%);
+  background: linear-gradient(90deg, var(--brand) 0%, var(--gold-bright) 100%);
 }
 
 .launcher-head {
@@ -521,7 +517,7 @@ button {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--teal);
+  color: var(--brand);
 }
 
 .launcher-badge {
@@ -565,7 +561,7 @@ button {
 
 .launcher-row:hover {
   background: var(--surface);
-  border-color: var(--teal-border);
+  border-color: var(--brand-border);
   transform: translateX(2px);
 }
 
@@ -597,7 +593,7 @@ button {
 }
 
 .launcher-row-arrow {
-  color: var(--teal);
+  color: var(--brand);
   flex-shrink: 0;
 }
 
@@ -653,7 +649,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--brand);
 }
 
 .section-title {
@@ -744,7 +740,7 @@ button {
 .product-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: var(--teal-border);
+  border-color: var(--brand-border);
 }
 
 .product-card-top {
@@ -799,8 +795,8 @@ button {
 }
 
 .status-open {
-  background: var(--teal-soft);
-  color: var(--teal);
+  background: var(--brand-soft);
+  color: var(--brand);
 }
 
 .product-tag {
@@ -922,7 +918,7 @@ button {
 }
 
 .check-icon {
-  color: var(--teal);
+  color: var(--brand);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -954,8 +950,8 @@ button {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--teal);
-  background: var(--teal-soft);
+  color: var(--brand);
+  background: var(--brand-soft);
   padding: 3px 9px;
   border-radius: 6px;
   margin-bottom: 12px;
@@ -1146,7 +1142,7 @@ button {
   gap: 6px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--brand);
   margin-bottom: 16px;
 }
 
@@ -1279,7 +1275,7 @@ button {
 }
 
 .footer-links a:hover {
-  color: var(--teal);
+  color: var(--brand);
 }
 
 .footer-bottom {
@@ -1776,7 +1772,7 @@ main#main:focus {
 }
 
 .mobile-menu-close:hover {
-  border-color: var(--teal-border);
+  border-color: var(--brand-border);
   background: var(--surface-subtle);
 }
 
